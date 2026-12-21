@@ -212,7 +212,6 @@ Confirmados diretamente em [`hypr/.config/hypr/config/binds.lua`](hypr/.config/h
 | `Super + Setas` / `Alt + Tab` | Mover foco / alternar próxima janela |
 | `Super + Shift + Setas` | Mover janela na direção escolhida |
 | `Super + Botão Esq.` / `Botão Dir.` | Arrastar / redimensionar janela com o mouse |
-| `Super + Plus` / `Super + Minus` *(ou teclado numérico)* | Aumentar / diminuir zoom do cursor |
 | `Super + 1…4` / `Super + Ctrl + 1…4` | Focar workspace (absoluto / relativo ao monitor) |
 | `Super + Ctrl + Esq. / Dir. / Baixo` | Workspace anterior / próximo / vazio no monitor |
 | `Super + Ctrl + Shift + 1…4` *(ou `Esq.` / `Dir.`)* | Mover janela para workspace (`Super + Shift + Alt + 1…4` sem seguir) |

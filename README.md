@@ -212,7 +212,6 @@ Verified directly against [`hypr/.config/hypr/config/binds.lua`](hypr/.config/hy
 | `Super + Arrows` / `Alt + Tab` | Move focus / cycle next window |
 | `Super + Shift + Arrows` | Move window directionally |
 | `Super + LMB` / `Super + RMB` | Drag / resize window |
-| `Super + Plus` / `Super + Minus` *(or numpad)* | Cursor zoom in / out |
 | `Super + 1…4` / `Super + Ctrl + 1…4` | Focus workspace (absolute / monitor-relative) |
 | `Super + Ctrl + Left / Right / Down` | Previous / next / empty workspace on monitor |
 | `Super + Ctrl + Shift + 1…4` *(or `Left` / `Right`)* | Move window to workspace (`Super + Shift + Alt + 1…4` without following) |
