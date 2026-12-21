@@ -35,7 +35,7 @@ Scope {
             title: Tr.tr("Настройки Hyprland")
             implicitWidth: 1000
             implicitHeight: 660
-            color: Theme.dark ? "#111214" : "#e8e8ed"
+            color: "transparent"
             visible: true
             onVisibleChanged: if (!visible) app.shown = false
 
@@ -59,8 +59,9 @@ Scope {
                     blur: 1
                     blurMax: 48
                     saturation: 0.15
+                    opacity: Wall.path !== "" ? 0.32 : 0.0
                 }
-                Rectangle { anchors.fill: parent; color: Theme.dark ? Qt.rgba(0.04, 0.04, 0.05, 0.55) : Qt.rgba(0.95, 0.95, 0.97, 0.78) }
+                Rectangle { anchors.fill: parent; color: Theme.dark ? Qt.rgba(0.04, 0.04, 0.05, 0.42) : Qt.rgba(0.95, 0.95, 0.97, 0.62) }
             }
 
             // ---------------- боковая панель
