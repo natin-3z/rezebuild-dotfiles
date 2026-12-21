@@ -17,6 +17,7 @@ DRY_RUN=0
 DO_STOW=0
 DO_PLUGIN=0
 DO_HOOK=0
+LANG_CHOICE=""
 
 usage() {
     cat <<'EOF'
@@ -32,6 +33,7 @@ Opções:
   --stow           Faz backup de conflitos e aplica os pacotes com GNU Stow
   --build-plugin   Clona ~/src/hypr-liquid-glass no commit base, aplica o patch e compila
   --install-hook   Gera e instala o pacman hook em /etc/pacman.d/hooks/ (usa sudo)
+  --lang <idioma>  Define o idioma da Dynamic Island (auto, en, pt-BR, ru)
   --all            Executa --stow, --build-plugin e --install-hook em sequência
   -h, --help       Mostra esta ajuda
 
@@ -45,6 +47,76 @@ log()  { printf '[dotfiles] %s\n' "$*"; }
 warn() { printf '[dotfiles] AVISO: %s\n' "$*" >&2; }
 die()  { printf '[dotfiles] ERRO: %s\n' "$*" >&2; exit 1; }
 
+normalize_language() {
+    case "$1" in
+        auto|en|pt-BR|ru)       printf "%s" "$1" ;;
+        pt|pt_BR|pt-br|ptbr)    printf "pt-BR" ;;
+        en_US|en-US)            printf "en" ;;
+        ru_RU|ru-RU)            printf "ru" ;;
+        *) return 1 ;;
+    esac
+}
+
+choose_language() {
+    if [[ -n "$LANG_CHOICE" ]]; then
+        return 0
+    fi
+
+    if [[ ! -t 0 ]]; then
+        return 0
+    fi
+
+    printf "\n[dotfiles] Select Dynamic Island language / Escolha o idioma da ilha:\n"
+    printf "  1) auto  (follow system \$LANG / seguir idioma do sistema)\n"
+    printf "  2) en    (English)\n"
+    printf "  3) pt-BR (Português do Brasil)\n"
+    printf "  4) ru    (Русский)\n"
+    printf "  [Enter = keep current / manter atual]: "
+    local answer=""
+    read -r answer || true
+    answer="${answer//[[:space:]]/}"
+    case "$answer" in
+        1|auto)                 LANG_CHOICE="auto" ;;
+        2|en)                   LANG_CHOICE="en" ;;
+        3|pt|pt-BR|pt-br|ptbr)  LANG_CHOICE="pt-BR" ;;
+        4|ru)                   LANG_CHOICE="ru" ;;
+        "")                     LANG_CHOICE="" ;;
+        *)
+            warn "Opção inválida ($answer); mantendo o idioma atual."
+            LANG_CHOICE=""
+            ;;
+    esac
+}
+
+apply_language() {
+    [[ -n "$LANG_CHOICE" ]] || return 0
+
+    local settings_file="$HOME/.config/hypr/shell-settings.json"
+    if [[ ! -f "$settings_file" ]]; then
+        settings_file="$DOTFILES_DIR/hypr/.config/hypr/shell-settings.json"
+    fi
+    [[ -f "$settings_file" ]] || die "Arquivo não encontrado: $settings_file"
+
+    if (( DRY_RUN )); then
+        log "[dry-run] Definiria \"language\": \"$LANG_CHOICE\" em $settings_file"
+        return 0
+    fi
+
+    command -v python3 >/dev/null 2>&1 || die "python3 é necessário para atualizar shell-settings.json."
+
+    python3 - "$settings_file" "$LANG_CHOICE" <<'PYEOF'
+import json, sys
+path, lang = sys.argv[1], sys.argv[2]
+with open(path, "r", encoding="utf-8") as f:
+    data = json.load(f)
+data["language"] = lang
+with open(path, "w", encoding="utf-8") as f:
+    json.dump(data, f, ensure_ascii=False, indent=4)
+    f.write("\n")
+PYEOF
+    log "Idioma da Dynamic Island definido para $LANG_CHOICE em $settings_file"
+}
+
 if [[ $# -eq 0 ]]; then
     usage
     exit 0
@@ -56,6 +128,14 @@ while [[ $# -gt 0 ]]; do
         --stow)         DO_STOW=1 ;;
         --build-plugin) DO_PLUGIN=1 ;;
         --install-hook) DO_HOOK=1 ;;
+        --lang)
+            [[ $# -ge 2 ]] || die "A opção --lang exige um valor (auto, en, pt-BR ou ru)."
+            LANG_CHOICE="$2"
+            shift
+            ;;
+        --lang=*)
+            LANG_CHOICE="${1#*=}"
+            ;;
         --all)          DO_STOW=1; DO_PLUGIN=1; DO_HOOK=1 ;;
         -h|--help)      usage; exit 0 ;;
         *)              die "Opção desconhecida: $1 (use --help)" ;;
@@ -67,8 +147,12 @@ if [[ "${EUID:-$(id -u)}" -eq 0 ]]; then
     die "Não execute ./install.sh como root/sudo. O script pede sudo apenas ao instalar o pacman hook."
 fi
 
-if (( DO_STOW == 0 && DO_PLUGIN == 0 && DO_HOOK == 0 )); then
-    warn "Nenhuma ação selecionada (combine --dry-run com --stow, --build-plugin, --install-hook ou --all)."
+if [[ -n "$LANG_CHOICE" ]]; then
+    LANG_CHOICE="$(normalize_language "$LANG_CHOICE")" || die "Idioma inválido: $LANG_CHOICE (use: auto, en, pt-BR ou ru)."
+fi
+
+if (( DO_STOW == 0 && DO_PLUGIN == 0 && DO_HOOK == 0 )) && [[ -z "$LANG_CHOICE" ]]; then
+    warn "Nenhuma ação selecionada (combine --dry-run com --stow, --build-plugin, --install-hook --lang ou --all)."
     usage
     exit 1
 fi
@@ -188,7 +272,13 @@ run_install_hook() {
     log "Pacman hook instalado em $HOOK_DEST."
 }
 
-(( DO_STOW ))   && run_stow
+if (( DO_STOW )); then
+    run_stow
+    choose_language
+    apply_language
+elif [[ -n "$LANG_CHOICE" ]]; then
+    apply_language
+fi
 (( DO_PLUGIN )) && run_build_plugin
 (( DO_HOOK ))   && run_install_hook
 
