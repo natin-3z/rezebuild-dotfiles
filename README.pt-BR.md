@@ -19,16 +19,16 @@
 ## Screenshots
 
 <p align="center">
-  <img src="screenshots/desktop.png" alt="Visão geral do desktop com cápsulas glassy do Noctalia e Dynamic Island" width="100%" />
+  <img src="screenshots/pt-BR/desktop.png" alt="Visão geral do desktop com cápsulas glassy do Noctalia e Dynamic Island" width="100%" />
 </p>
 
 | Dynamic Island (`Super + N`) | Configurações (`Super + I`) |
 | :---: | :---: |
-| ![Dynamic Island](screenshots/island.png) | ![Janela de configurações](screenshots/settings.png) |
+| ![Dynamic Island](screenshots/pt-BR/island.png) | ![Janela de configurações](screenshots/pt-BR/settings.png) |
 
-| Lançador do Noctalia (`Super + Space`) | Janelas em Tiling e Translucidez |
+| Lançador do Noctalia (`Super + Space`) | Tela de bloqueio (`Super + L`) |
 | :---: | :---: |
-| ![Lançador](screenshots/launcher.png) | ![Layout lado a lado](screenshots/tile.png) |
+| ![Lançador](screenshots/pt-BR/launcher.png) | ![Tela de bloqueio](screenshots/pt-BR/lock.png) |
 
 > **Interface multilíngue:** a Dynamic Island e a janela de Configurações alternam ao vivo entre **Português do Brasil (`pt-BR`)**, **Inglês (`en`)** e **Russo (`ru`)** em `Super + I` → **Aparência**, ou já na instalação via `./install.sh` (`--lang` ou menu interativo).
 
@@ -87,7 +87,7 @@ Veja a lista curada de pacotes oficiais e AUR em [`DEPENDENCIES.md`](DEPENDENCIE
 ├── local-bin/.local/bin/           # Script auxiliar rebuild-hypr-liquid-glass
 ├── patches/                        # Patch híbrido do liquid-glass + BASE_COMMIT.txt
 ├── hooks/                          # Template de pacman hook (90-rebuild-hypr-liquid-glass.hook.in)
-├── screenshots/                    # Capturas de tela do repositório
+├── screenshots/                    # Galerias de capturas por idioma (en/ e pt-BR/)
 ├── DEPENDENCIES.md                 # Lista curada de pacotes (oficiais e AUR)
 ├── install.sh                      # Instalador seguro com backup, --dry-run e seletor de idioma
 ├── README.md                       # Documentação em inglês

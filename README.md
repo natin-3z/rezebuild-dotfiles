@@ -19,16 +19,16 @@
 ## Screenshots
 
 <p align="center">
-  <img src="screenshots/desktop.png" alt="Desktop overview with glassy Noctalia capsules and Dynamic Island" width="100%" />
+  <img src="screenshots/en/desktop.png" alt="Desktop overview with glassy Noctalia capsules and Dynamic Island" width="100%" />
 </p>
 
 | Dynamic Island (`Super + N`) | Settings (`Super + I`) |
 | :---: | :---: |
-| ![Dynamic Island](screenshots/island.png) | ![Settings window](screenshots/settings.png) |
+| ![Dynamic Island](screenshots/en/island.png) | ![Settings window](screenshots/en/settings.png) |
 
-| Noctalia Launcher (`Super + Space`) | Tiling & Translucent Windows |
+| Noctalia Launcher (`Super + Space`) | Lock Screen (`Super + L`) |
 | :---: | :---: |
-| ![Launcher](screenshots/launcher.png) | ![Tiled layout](screenshots/tile.png) |
+| ![Launcher](screenshots/en/launcher.png) | ![Lock Screen](screenshots/en/lock.png) |
 
 > **Multilingual UI:** The Dynamic Island and Settings window switch live between **English (`en`)**, **Brazilian Portuguese (`pt-BR`)**, and **Russian (`ru`)** in `Super + I` → **Appearance**, or during installation via `./install.sh` (`--lang` or interactive prompt).
 
@@ -87,7 +87,7 @@ See [`DEPENDENCIES.md`](DEPENDENCIES.md) for the curated list of official Arch/C
 ├── local-bin/.local/bin/           # rebuild-hypr-liquid-glass helper script
 ├── patches/                        # Hybrid liquid-glass patch + BASE_COMMIT.txt
 ├── hooks/                          # Pacman hook template (90-rebuild-hypr-liquid-glass.hook.in)
-├── screenshots/                    # Repository screenshots
+├── screenshots/                    # Localized screenshot galleries (en/ and pt-BR/)
 ├── DEPENDENCIES.md                 # Curated package list (official & AUR)
 ├── install.sh                      # Safe installer with backups, --dry-run, and language selector
 ├── README.md                       # English documentation
