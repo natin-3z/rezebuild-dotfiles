@@ -1,0 +1,19 @@
+-- Exemplo de layout multi-monitor para Hyprland (Lua config).
+-- Descubra os nomes reais das suas saídas com: hyprctl monitors
+-- Copie/adapte este bloco em config/monitors.lua (e preencha MONITOR1/MONITOR2 em config/variables.lua).
+
+-- Monitor principal (ex.: 1920x1080 @ 144Hz na origem 0x0)
+-- hl.monitor({
+--     output   = "DP-1",
+--     mode     = "1920x1080@144",
+--     position = "0x0",
+--     scale    = "1",
+-- })
+
+-- Monitor secundário posicionado à esquerda do principal
+-- hl.monitor({
+--     output   = "HDMI-A-1",
+--     mode     = "1360x768@60",
+--     position = "-1360x0",
+--     scale    = "1",
+-- })

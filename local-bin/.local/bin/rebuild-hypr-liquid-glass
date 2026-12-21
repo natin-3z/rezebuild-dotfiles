@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ "${EUID:-$(id -u)}" -eq 0 ]]; then
+    echo "[hypr-liquid-glass] Não execute diretamente como root; o pacman hook já usa runuser." >&2
+    exit 1
+fi
+
+REPO_DIR="${HYPR_LIQUID_GLASS_DIR:-$HOME/src/hypr-liquid-glass}"
+
+if [[ ! -d "$REPO_DIR" ]]; then
+    echo "[hypr-liquid-glass] Diretório não encontrado: $REPO_DIR" >&2
+    exit 1
+fi
+
+echo "[hypr-liquid-glass] Recompilando plugin em $REPO_DIR..."
+make -C "$REPO_DIR" clean
+make -C "$REPO_DIR"
+echo "[hypr-liquid-glass] Pronto: $REPO_DIR/liquid-glass.so"
+echo "[hypr-liquid-glass] Faça logout/login no Hyprland para carregar a nova compilação."

@@ -1,0 +1,23 @@
+diff --git a/src/main.cpp b/src/main.cpp
+index 8de4e0d..fc0197d 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -1759,7 +1759,8 @@ namespace {
+             const auto& D  = g_curTex->m_data;
+             const auto  LS = D.currentLS.lock();
+             // Оболочка прислала описания стёкол этого слоя: рисуем их шейдером оболочки.
+-            if (LS && !Exact::gl.failed && (Exact::hasFor(LS->m_namespace, ctx.m_data.pMonitor->m_name) || (Exact::g_active && layerMatches(LS->m_namespace)))) {
++            // Outros layers em layer_namespace (ex.: noctalia-*) seguem para drawLayerGlass por alfa.
++            if (LS && !Exact::gl.failed && (Exact::hasFor(LS->m_namespace, ctx.m_data.pMonitor->m_name) || (Exact::g_active && LS->m_namespace.starts_with("quickshell-glass")))) {
+                 const auto OUT = Exact::draw(ctx, source, damage, context.shape->box, LS->m_namespace);
+                 if (OUT)
+                     return OUT;
+@@ -1796,7 +1797,7 @@ namespace {
+         if (enabled()) { // масштаб монитора здесь неизвестен: берём с запасом на 2x
+             // Линза слоя зависит от маски на расстоянии bevel: изменение альфы сдвигает край.
+             const auto  P     = layerParams("");
+-            const float LAYER = g_cfg.layerGlass && g_cfg.layerGlass->value() && !Exact::g_active ? layerMaxShift(P) : 0.F;
++            const float LAYER = g_cfg.layerGlass && g_cfg.layerGlass->value() ? layerMaxShift(P) : 0.F;
+             damage.expand(std::ceil(std::max(maxShiftLogical(), LAYER) * 2.F * multiplier));
+             // Точное стекло берёт фон со всей своей площади: задело — перерисовать целиком.
+             // Монитор здесь неизвестен: прямоугольник другого монитора лишь добавит работы.

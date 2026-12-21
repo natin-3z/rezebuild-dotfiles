@@ -1,0 +1,14 @@
+UPSTREAM_REPO=https://github.com/nevernight1337-dev/hypr-liquid-glass
+BASE_COMMIT=c60041b678636bfaf945cf100899b45e65246e34
+TESTED_HYPRLAND=0.57.2
+TESTED_NOCTALIA=5.8.0
+TESTED_QUICKSHELL=0.3.2
+TESTED_GCC=16.2.1
+
+# O que o patch hypr-liquid-glass-hybrid.patch faz:
+# 1. Restringe o fallback do modo Exact a namespaces `quickshell-glass*`, permitindo que
+#    camadas de outras shells (como `noctalia-*`) em `plugin:liquid_glass:layer_namespace`
+#    recebam refração por alfa (`drawLayerGlass`) simultaneamente.
+# 2. Mantém a expansão de damage para camadas por alfa mesmo com o modo Exact ativo.
+#
+# Nota: não há arquivos C++/HPP novos fora do diff; o template do pacman hook fica em hooks/.

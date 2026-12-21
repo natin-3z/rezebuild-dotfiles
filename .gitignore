@@ -1,0 +1,39 @@
+# Binários e artefatos de compilação
+*.so
+*.o
+*.a
+*.d
+*.out
+
+# Logs, dumps e backups
+*.log
+*.qslog
+*.bak
+*.backup
+*.save
+*.orig
+*.rej
+*.swp
+*.swo
+*~
+crash-*.txt
+
+# Caches e estado de sessão/usuário
+.cache/
+cache/
+state/
+shell-generated.lua
+fish_variables
+state.toml
+settings.toml
+notification_history*
+recently_used.json
+usage_counts.json
+.setup-complete
+
+# Hooks renderizados localmente (manter apenas templates *.hook.in)
+hooks/*.hook
+
+# Arquivos de sistema/editor
+.DS_Store
+Thumbs.db

@@ -1,0 +1,12 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = hyprland
+Target = hyprland-git
+Target = hyprland-cachyos
+
+[Action]
+Description = Recompilando plugin hypr-liquid-glass para a nova versão do Hyprland...
+When = PostTransaction
+Exec = /usr/bin/runuser -u __USER__ -- __HOME__/.local/bin/rebuild-hypr-liquid-glass
