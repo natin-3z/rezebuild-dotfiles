@@ -2,8 +2,9 @@
 
 # rezebuild-dotfiles
 
-**Dotfiles portáveis (GNU Stow) para Hyprland (Lua) + Liquid Glass Híbrido + Dynamic Island Multilíngue (`pt-BR` / `EN` / `RU`) + Noctalia Glassy**
+**`v2.0 — Liquid State` · Dotfiles portáveis (GNU Stow) para Hyprland (Lua) + Liquid Glass Global e Híbrido + Dynamic Island Multilíngue (`pt-BR` / `EN` / `RU`) + Noctalia Glassy**
 
+![Release](https://img.shields.io/badge/Release-v2.0%20%E2%80%94%20Liquid%20State-0A84FF?style=for-the-badge)
 ![Distro](https://img.shields.io/badge/Distro-CachyOS%20%2F%20Arch-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)
 ![Hyprland](https://img.shields.io/badge/Hyprland-0.57.2-58E1FF?style=for-the-badge)
 ![Noctalia](https://img.shields.io/badge/Noctalia-5.8.0-8B5CF6?style=for-the-badge)
@@ -36,17 +37,20 @@
 
 ## Destaques
 
-- **Liquid glass real no compositor (modo híbrido):**
-  - A Dynamic Island (`quickshell-glass-*`) usa o modo **Exact** do `hypr-liquid-glass` para refração de lente pixel a pixel, brilho de borda, dispersão cromática e ondas de notificação.
-  - As cápsulas flutuantes e painéis do Noctalia (`noctalia-*`) recebem refração real por alfa (`drawLayerGlass`) simultaneamente graças ao patch [`patches/hypr-liquid-glass-hybrid.patch`](patches/hypr-liquid-glass-hybrid.patch).
+- **Liquid glass global nas janelas + modo híbrido nas shells:**
+  - Refração em toda a projeção das janelas comuns via `active_opacity = 0.95` / `inactive_opacity = 0.85` ([`decorations.lua`](hypr/.config/hypr/config/decorations.lua)) e calibração óptica (`clarity = 0.52`, `magnify = 0.035`, `bevel = 44`, `saturation = 1.22`) em [`hyprland.lua`](hypr/.config/hypr/hyprland.lua).
+  - Opt-out simples por aplicativo em [`windowrules.lua`](hypr/.config/hypr/config/windowrules.lua) com `hl.window_rule({ match = { class = "^(meu-app)$" }, opacity = "1.0 override" })`; em GPUs integradas, reduza `decoration.blur.passes` de `4` para `2`–`3`.
+  - O arquivo `shell-generated.lua` (sliders da aba `Super + I` → *Janelas*) permanece intencionalmente desconectado na `v2.0` para não sobrescrever o vidro global.
+  - A Dynamic Island (`quickshell-glass-*`) usa o modo **Exact** do `hypr-liquid-glass`, enquanto cápsulas e painéis do Noctalia (`noctalia-*`) recebem refração por alfa (`drawLayerGlass` calibrado com `layer_blur = 0.22` e `layer_saturation = 1.22`) simultaneamente via [`patches/hypr-liquid-glass-hybrid.patch`](patches/hypr-liquid-glass-hybrid.patch).
 - **Dynamic Island isolada e multilíngue (`auto`, `pt-BR`, `EN`, `RU`):**
   - Pílula recolhida no topo central com data/relógio 24h e equalizador MPRIS colorido pela capa do álbum (`LyrxStore` desativado para manter os logs limpos e sem warnings de polling).
   - Painel expandido (`Super + N`): player MPRIS com cor da capa, **Prateleira** (arrastar e soltar arquivos, imagens, links e textos), **Timer** (`1 m` a `1 h`), calendário mensal expansível e histórico de notificações com onda na tela.
-- **Janela de Configurações translúcida (`Super + I`):**
-  - Superfície transparente que combina o blur real do compositor Hyprland com a refração interna dos `GlassCard`.
-  - [`Wall.qml`](quickshell/.config/quickshell/Wall.qml) lê automaticamente o papel de parede ativo do Noctalia em `~/.local/state/noctalia/settings.toml`, com fallback para `~/.local/share/hypr-wall/current`.
+- **Sincronia bidirecional Claro ↔ Escuro e menus em vidro real (`Super + I` / `Super + Z`):**
+  - Alternar **Escuro / Claro** tanto no Quickshell (`Super + I` → **Aparência**) quanto no Noctalia (`Super + Z` / Central de Controle) sincroniza ambas as interfaces, as cápsulas (`surface_container`) e os templates GTK/Qt automaticamente.
+  - [`SettingsApp.qml`](quickshell/.config/quickshell/SettingsApp.qml) desliga a miniatura estática do papel de parede quando o `hypr-liquid-glass` está ativo para refratar ao vivo o que estiver realmente atrás da janela, enquanto [`Wall.qml`](quickshell/.config/quickshell/Wall.qml) segue lendo o wallpaper do Noctalia (`~/.local/state/noctalia/settings.toml`) nos cards de prévia.
+  - A janela de Configurações do Noctalia (`Super + Z`) combina `settings_window_translucent = true` com regra de classe independente de idioma (`0.82 / 0.76`) para manter contraste limpo nos dois temas.
 - **Noctalia enxuto, glassy e sem redundâncias:**
-  - Barra em cápsulas flutuantes (`background_opacity = 0.0`, `capsule = true`, `capsule_opacity = 0.28`, `center = []`, `dead_zone.click_through = true`), deixando o centro livre para a Dynamic Island sem sobreposição.
+  - Barra em cápsulas flutuantes (`background_opacity = 0.0`, `capsule = true`, `capsule_opacity = 0.28`, `center = []`, `dead_zone.click_through = true`) e painéis sem halo escuro (`shadow = false`, `popup_shadows = false`) para bordas nítidas no shader.
   - Relógio duplicado, widget de mídia na barra e OSD de troca de faixa (`osd.kinds.media = false`) desativados, mantendo os OSDs de volume e brilho ativos.
   - Daemon de notificações do Noctalia desligado (`notification.enable_daemon = false`) e aba de Notificações oculta no painel lateral (`control_center.hidden_tabs = [ "notifications" ]`), deixando `org.freedesktop.Notifications` exclusivo para o Quickshell.
 - **Amigável a jogos em tela cheia:**
@@ -223,6 +227,15 @@ Confirmados diretamente em [`hypr/.config/hypr/config/binds.lua`](hypr/.config/h
 > ```lua
 > hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("qs ipc call shelf stashWindow"))
 > ```
+
+---
+
+## Patch Notes (`v2.0 — Liquid State`)
+
+- Calibração óptica em tela cheia do `liquid_glass` para janelas e layers (`clarity = 0.52`, `magnify = 0.035`, `bevel = 44`, `layer_blur = 0.22`, `saturation = 1.22`) em `hyprland.lua` (`shell-generated.lua` mantido desconectado por projeto).
+- Sincronia bidirecional de tema Claro ↔ Escuro entre Quickshell (`AppearancePage.qml`) e Noctalia (`hooks.theme_mode_changed`), unificação das cápsulas em `surface_container` e ajuste de contraste dos textos secundários no modo Claro (`Theme.qml`, `GlassCard.qml`).
+- Remoção do papel de parede estático no fundo do `SettingsApp.qml` quando o `hypr-liquid-glass` está ativo e vidro translúcido nas Configurações do Noctalia (`settings_window_translucent = true` + regra por classe `0.82 / 0.76`).
+- Correção pontual do anotador `swash` em locales com vírgula decimal e modo Claro (`env LC_NUMERIC=C` nas chamadas do Noctalia + `opacity = "1.0 override"` em `windowrules.lua`; rode `pkill -x swash` uma vez caso exista instância antiga `dev.lemmy.swash` ativa em background no D-Bus).
 
 ---
 

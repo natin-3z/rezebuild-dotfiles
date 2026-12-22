@@ -2,8 +2,9 @@
 
 # rezebuild-dotfiles
 
-**Portable GNU Stow dotfiles for Hyprland (Lua) + Hybrid Liquid Glass + Multilingual Dynamic Island (`pt-BR` / `EN` / `RU`) + Glassy Noctalia**
+**`v2.0 — Liquid State` · Portable GNU Stow dotfiles for Hyprland (Lua) + Global & Hybrid Liquid Glass + Multilingual Dynamic Island (`pt-BR` / `EN` / `RU`) + Glassy Noctalia**
 
+![Release](https://img.shields.io/badge/Release-v2.0%20%E2%80%94%20Liquid%20State-0A84FF?style=for-the-badge)
 ![Distro](https://img.shields.io/badge/Distro-CachyOS%20%2F%20Arch-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)
 ![Hyprland](https://img.shields.io/badge/Hyprland-0.57.2-58E1FF?style=for-the-badge)
 ![Noctalia](https://img.shields.io/badge/Noctalia-5.8.0-8B5CF6?style=for-the-badge)
@@ -36,17 +37,20 @@
 
 ## Highlights
 
-- **Hybrid Compositor Liquid Glass:**
-  - The Dynamic Island (`quickshell-glass-*`) uses `hypr-liquid-glass` **Exact mode** for pixel-accurate lens refraction, specular rims, chromatic dispersion, and notification waves.
-  - Noctalia's floating capsules and panels (`noctalia-*`) receive real alpha-based refraction (`drawLayerGlass`) simultaneously, enabled by [`patches/hypr-liquid-glass-hybrid.patch`](patches/hypr-liquid-glass-hybrid.patch).
+- **Global Window & Hybrid Shell Liquid Glass:**
+  - Full-pane window refraction across regular apps via `active_opacity = 0.95` / `inactive_opacity = 0.85` ([`decorations.lua`](hypr/.config/hypr/config/decorations.lua)) and calibrated optics (`clarity = 0.52`, `magnify = 0.035`, `bevel = 44`, `saturation = 1.22`) in [`hyprland.lua`](hypr/.config/hypr/hyprland.lua).
+  - Easy per-app opt-out in [`windowrules.lua`](hypr/.config/hypr/config/windowrules.lua) via `hl.window_rule({ match = { class = "^(my-app)$" }, opacity = "1.0 override" })`; on integrated GPUs, lower `decoration.blur.passes` from `4` to `2`–`3`.
+  - `shell-generated.lua` (the sliders under `Super + I` → *Windows*) intentionally stays disconnected in `v2.0` so it never overwrites the global window glass configuration.
+  - The Dynamic Island (`quickshell-glass-*`) runs in `hypr-liquid-glass` **Exact mode**, while Noctalia's capsules and panels (`noctalia-*`) receive live alpha refraction (`drawLayerGlass`, tuned with `layer_blur = 0.22` and `layer_saturation = 1.22`) simultaneously via [`patches/hypr-liquid-glass-hybrid.patch`](patches/hypr-liquid-glass-hybrid.patch).
 - **Isolated & Multilingual Dynamic Island (`auto`, `pt-BR`, `EN`, `RU`):**
   - Collapsed top-center pill with 24-hour date/clock and album-tinted MPRIS equalizer (`LyrxStore` stubbed out to keep logs clean with zero polling warnings).
   - Expanded center panel (`Super + N`): album-colored MPRIS media player, drag-and-drop **Shelf** (files, images, links, text), **Timer** (`1 m` – `1 h`), expandable monthly calendar, and notification history with screen-wide ripple waves.
-- **Translucent Glass Settings Window (`Super + I`):**
-  - Uses a transparent window surface combining real Hyprland compositor blur with internal `GlassCard` refraction.
-  - [`Wall.qml`](quickshell/.config/quickshell/Wall.qml) automatically reads Noctalia's active wallpaper from `~/.local/state/noctalia/settings.toml` with a fallback to `~/.local/share/hypr-wall/current`.
+- **Bi-Directional Light ↔ Dark Sync & Live Glass Settings (`Super + I` / `Super + Z`):**
+  - Switching **Dark / Light** in either Quickshell (`Super + I` → **Appearance**) or Noctalia (`Super + Z` / Control Center) synchronizes both shells, capsule fills (`surface_container`), and GTK/Qt templates automatically.
+  - [`SettingsApp.qml`](quickshell/.config/quickshell/SettingsApp.qml) disables static wallpaper backdrops when `hypr-liquid-glass` is active so the window refracts whatever is genuinely behind it, while [`Wall.qml`](quickshell/.config/quickshell/Wall.qml) still reads Noctalia's wallpaper (`~/.local/state/noctalia/settings.toml`) for preview cards.
+  - Noctalia's Settings window (`Super + Z`) combines native `settings_window_translucent = true` with a language-independent class rule (`0.82 / 0.76`) for clear glass in both themes.
 - **Lean, Glassy Noctalia Without Redundancies:**
-  - Floating capsule bar (`background_opacity = 0.0`, `capsule = true`, `capsule_opacity = 0.28`, `center = []`, `dead_zone.click_through = true`) leaving the top-center clear for the Dynamic Island.
+  - Floating capsule bar (`background_opacity = 0.0`, `capsule = true`, `capsule_opacity = 0.28`, `center = []`, `dead_zone.click_through = true`) and shadow-free panels (`shadow = false`, `popup_shadows = false`) leaving crisp edges for the shader.
   - Redundant clock widget, media bar widget, and track-change media OSD (`osd.kinds.media = false`) disabled while keeping volume/brightness OSDs active.
   - Noctalia's notification daemon disabled (`notification.enable_daemon = false`) and its Control Center Notifications tab hidden (`control_center.hidden_tabs = [ "notifications" ]`), handing `org.freedesktop.Notifications` exclusively to Quickshell.
 - **Fullscreen Game-Friendly:**
@@ -223,6 +227,15 @@ Verified directly against [`hypr/.config/hypr/config/binds.lua`](hypr/.config/hy
 > ```lua
 > hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("qs ipc call shelf stashWindow"))
 > ```
+
+---
+
+## Patch Notes (`v2.0 — Liquid State`)
+
+- Calibrated full-pane `liquid_glass` window and layer optics (`clarity = 0.52`, `magnify = 0.035`, `bevel = 44`, `layer_blur = 0.22`, `saturation = 1.22`) in `hyprland.lua` (`shell-generated.lua` kept disconnected by design).
+- Added bi-directional Light ↔ Dark theme sync between Quickshell (`AppearancePage.qml`) and Noctalia (`hooks.theme_mode_changed`), unified capsule fills to `surface_container`, and tuned Light-mode secondary text contrast (`Theme.qml`, `GlassCard.qml`).
+- Removed static wallpaper overlay inside `SettingsApp.qml` when `hypr-liquid-glass` is active and enabled translucent glass on Noctalia Settings (`settings_window_translucent = true` + language-independent class rule `0.82 / 0.76`).
+- Fixed `swash` screenshot annotator in comma-decimal locales & Light mode (`env LC_NUMERIC=C` on Noctalia's `swash` commands + `opacity = "1.0 override"` in `windowrules.lua`; run `pkill -x swash` once if an older `dev.lemmy.swash` background D-Bus instance is still active).
 
 ---
 
