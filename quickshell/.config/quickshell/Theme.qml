@@ -11,8 +11,8 @@ Singleton {
     readonly property color glass:      dark ? Qt.rgba(0.11, 0.11, 0.13, 0.62) : Qt.rgba(0.96, 0.96, 0.97, 0.62)
     readonly property color glassHover: ink(0.10)
     readonly property color stroke:     ink(0.10)
-    readonly property color text:       dark ? Qt.rgba(1, 1, 1, 0.92) : Qt.rgba(0, 0, 0, 0.86)
-    readonly property color textDim:    dark ? Qt.rgba(1, 1, 1, 0.55) : Qt.rgba(0, 0, 0, 0.5)
+    readonly property color text:       dark ? Qt.rgba(1, 1, 1, 0.92) : Qt.rgba(0, 0, 0, 0.90)
+    readonly property color textDim:    dark ? Qt.rgba(1, 1, 1, 0.55) : Qt.rgba(0, 0, 0, 0.68)
     readonly property color accent:     Settings.accent
     /** Тон стекла острова, панели, всплывашек. */
     readonly property color glassColor: dark ? "#1c1c1e" : "#f2f2f7"

@@ -39,14 +39,16 @@ Scope {
             visible: true
             onVisibleChanged: if (!visible) app.shown = false
 
-            // ---------------- фон окна: размытые обои — его преломляет всё стекло внутри
+            // ---------------- fundo da janela: com compositor liquid-glass usa transparência real
+            // (o Hyprland + hypr-liquid-glass refratam ao vivo o que está atrás da janela).
+            // Sem o plugin do compositor, faz fallback para o papel de parede desfocado.
             Item {
                 id: page
                 anchors.fill: parent
                 Image {
                     id: bgImg
                     anchors.fill: parent
-                    source: Wall.source
+                    source: GlassStyle.compositor ? "" : Wall.source
                     fillMode: Image.PreserveAspectCrop
                     sourceSize: Qt.size(960, 540)
                     asynchronous: true
@@ -59,9 +61,15 @@ Scope {
                     blur: 1
                     blurMax: 48
                     saturation: 0.15
-                    opacity: Wall.path !== "" ? 0.32 : 0.0
+                    visible: !GlassStyle.compositor && Wall.path !== ""
+                    opacity: 0.32
                 }
-                Rectangle { anchors.fill: parent; color: Theme.dark ? Qt.rgba(0.04, 0.04, 0.05, 0.42) : Qt.rgba(0.95, 0.95, 0.97, 0.62) }
+                Rectangle {
+                    anchors.fill: parent
+                    color: GlassStyle.compositor
+                        ? (Theme.dark ? Qt.rgba(0.05, 0.05, 0.07, 0.10) : Qt.rgba(0.95, 0.96, 0.98, 0.16))
+                        : (Theme.dark ? Qt.rgba(0.04, 0.04, 0.05, 0.42) : Qt.rgba(0.95, 0.95, 0.97, 0.62))
+                }
             }
 
             // ---------------- боковая панель

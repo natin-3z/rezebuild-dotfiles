@@ -38,7 +38,11 @@ Item {
                     backdrop: cTheme.surface
                     model: [Tr.tr("Тёмная"), Tr.tr("Светлая")]
                     currentIndex: Settings.theme === "light" ? 1 : 0
-                    onActivated: i => Settings.theme = i === 1 ? "light" : "dark"
+                    onActivated: i => {
+                        const mode = i === 1 ? "light" : "dark";
+                        Settings.theme = mode;
+                        Quickshell.execDetached(["noctalia", "msg", "theme-mode-set", mode]);
+                    }
                 }
                 Text { text: Tr.tr("Язык"); color: Theme.text; font.family: Theme.font; font.pixelSize: 14; topPadding: 4 }
                 GlassTabs {

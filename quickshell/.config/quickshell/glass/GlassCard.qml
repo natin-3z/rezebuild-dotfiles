@@ -14,9 +14,9 @@ Item {
     property bool compositor: GlassStyle.compositor
     property bool dark: GlassStyle.dark
     property real radius: 28
-    property real tint: dark ? 0.62 : 0.85
+    property real tint: dark ? 0.78 : 0.72
     property real blur: 3
-    property color tintColor: dark ? "#282828" : "#ffffff"
+    property color tintColor: dark ? "#121317" : "#f5f6fa"
     property color surfaceColor: dark ? "#1c1c1e" : "#f2f2f7"
     property real padding: 20
     /** Тень под карточкой (как CSS box-shadow оригинала). */
