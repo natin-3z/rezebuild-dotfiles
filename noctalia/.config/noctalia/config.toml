@@ -29,7 +29,7 @@ thickness = 35
 
     [[bar.default.capsule_group]]
     border = ""
-    fill = "on_secondary"
+    fill = "surface_container"
     id = "g1"
     members = [ "temp", "sysmon_2", "sysmon_3" ]
     opacity = 0.28
@@ -37,6 +37,9 @@ thickness = 35
 
 [control_center]
 hidden_tabs = [ "notifications" ]
+
+[hooks]
+theme_mode_changed = [ "python3 -c 'import json,os,subprocess; m=subprocess.check_output([\"noctalia\",\"msg\",\"theme-mode-get\"],text=True).strip(); p=os.path.expanduser(\"~/.config/hypr/shell-settings.json\"); d=json.load(open(p)) if os.path.exists(p) else {}; d.get(\"theme\")!=m and m in (\"dark\",\"light\") and open(p,\"w\").write(json.dumps({**d,\"theme\":m},ensure_ascii=False,indent=4)+\"\\n\")'" ]
 
 [notification]
 enable_daemon = false
@@ -48,23 +51,32 @@ background_opacity = 0.35
     media = false
 
 [shell]
-clipboard_image_action_command = "swash --stdin --name \"swash-$(date +'%Y-%m-%d_%H:%M:%S').png\""
+button_borders = true
+card_borders = true
+clipboard_image_action_command = "env LC_NUMERIC=C swash --stdin --name \"swash-$(date +'%Y-%m-%d_%H:%M:%S').png\""
 launch_apps_as_systemd_services = true
 polkit_agent = true
+popup_borders = true
+popup_shadows = false
 settings_show_advanced = true
+settings_window_translucent = true
 
     [shell.greeter_sync]
     auto_sync = false
 
     [shell.panel]
+    border_color = "outline_variant"
+    border_width = 1.0
+    borders = true
     open_near_click_control_center = true
     session_placement = "floating"
     session_position = "center"
+    shadow = false
     transparency_mode = "glass"
 
     [shell.screenshot]
     copy_to_clipboard = false
-    pipe_command = "swash --stdin --name \"swash-$(date +'%Y-%m-%d_%H:%M:%S').png\""
+    pipe_command = "env LC_NUMERIC=C swash --stdin --name \"swash-$(date +'%Y-%m-%d_%H:%M:%S').png\""
     pipe_to_command = true
     save_to_file = false
 
@@ -108,7 +120,9 @@ gpu_poll_seconds = 2
 
 [theme]
 mode = "dark"
+shell_mode = "follow"
 source = "wallpaper"
+sync_color_scheme = true
 wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
@@ -142,7 +156,7 @@ type = "sysmon"
 
 [widget.tray]
 capsule = true
-capsule_fill = "on_secondary"
+capsule_fill = "surface_container"
 
 [widget.volume]
 color = "secondary"
@@ -150,7 +164,7 @@ color = "secondary"
 [widget.workspaces]
 active_pill_size = 2.5
 capsule = true
-capsule_fill = "on_primary"
+capsule_fill = "surface_container"
 inactive_pill_size = 1.0
 pill_scale = 0.80
 show_labels = false
