@@ -38,6 +38,26 @@ thickness = 35
 [control_center]
 hidden_tabs = [ "notifications" ]
 
+    [[control_center.shortcuts]]
+    type = "wifi"
+
+    [[control_center.shortcuts]]
+    type = "bluetooth"
+
+    [[control_center.shortcuts]]
+    type = "caffeine"
+
+    [[control_center.shortcuts]]
+    type = "nightlight"
+
+    # Substitui o atalho de "Não Perturbe" ("notification") pois as notificações ficam na Dynamic Island.
+    # Para reativar no futuro, troque "dark_mode" por "notification" e remova "notifications" de hidden_tabs.
+    [[control_center.shortcuts]]
+    type = "dark_mode"
+
+    [[control_center.shortcuts]]
+    type = "power_profile"
+
 [hooks]
 theme_mode_changed = [ "python3 -c 'import json,os,subprocess; m=subprocess.check_output([\"noctalia\",\"msg\",\"theme-mode-get\"],text=True).strip(); p=os.path.expanduser(\"~/.config/hypr/shell-settings.json\"); d=json.load(open(p)) if os.path.exists(p) else {}; d.get(\"theme\")!=m and m in (\"dark\",\"light\") and open(p,\"w\").write(json.dumps({**d,\"theme\":m},ensure_ascii=False,indent=4)+\"\\n\")'" ]
 

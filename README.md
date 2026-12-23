@@ -190,7 +190,6 @@ Verified directly against [`hypr/.config/hypr/config/binds.lua`](hypr/.config/hy
 | `Super + Tab` | Noctalia window switcher |
 | `Super + V` | Noctalia clipboard history |
 | `Super + Shift + W` | Noctalia wallpaper picker |
-| `Super + A` | Noctalia Control Center notifications shortcut *(tab hidden by default)* |
 | `Super + L` | Lock session (Noctalia) |
 | `Super + Alt + C` | Session / power menu (Noctalia) |
 

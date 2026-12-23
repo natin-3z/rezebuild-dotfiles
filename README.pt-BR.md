@@ -190,7 +190,6 @@ Confirmados diretamente em [`hypr/.config/hypr/config/binds.lua`](hypr/.config/h
 | `Super + Tab` | Alternador de janelas do Noctalia |
 | `Super + V` | Histórico da área de transferência (Noctalia) |
 | `Super + Shift + W` | Seletor de papel de parede (Noctalia) |
-| `Super + A` | Atalho da central de notificações do Noctalia *(aba oculta por padrão)* |
 | `Super + L` | Bloquear sessão (Noctalia) |
 | `Super + Alt + C` | Menu de sessão / energia (Noctalia) |
 
