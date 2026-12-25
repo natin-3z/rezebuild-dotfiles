@@ -7,11 +7,12 @@ EDITOR       = "gnome-text-editor --new-window"
 CALCULATOR   = "gnome-calculator"
 
 -- Monitors (opcional: descubra os nomes com `hyprctl monitors`, ex.: "DP-1", "eDP-1", "HDMI-A-1")
--- Deixe vazio ("") para não travar regras em um conector específico.
+-- Para fixar monitores sem alterar arquivos rastreados pelo Git, sobrescreva estas variáveis em ~/.config/hypr/config/local.lua.
 MONITOR1 = ""
 MONITOR2 = ""
 -- MONITOR3 = ""
 PRIMARY_MONITOR = MONITOR1
+QS_MONITOR = "" -- saída opcional para fixar a Dynamic Island (ex.: "DP-2")
 
 -- Workspaces
 NUM_WPM = 4 -- Number of workspaces per monitor (Max 10)

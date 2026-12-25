@@ -1,10 +1,11 @@
 -- CachyOS Hyprland Configuration
 
 require("config.animations")
-require("config.autostart")
 require("config.colors")
 require("config.decorations")
 require("config.variables")
+pcall(require, "config.local") -- overrides locais da máquina (fora do Git)
+require("config.autostart")
 require("config.environment")
 require("config.inputs")
 require("config.binds")
