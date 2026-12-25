@@ -16,7 +16,7 @@ Versões testadas: **Hyprland 0.57.2** (config Lua), **Noctalia 5.8.0**, **Quick
 
 ### Áudio, mídia e notificações
 - `playerctl` (controle MPRIS para o player da Dynamic Island)
-- `pipewire` (`pw-play`, usado para o som do timer)
+- `pipewire-audio` (`pw-play`, usado para o som do timer)
 - `libnotify` (`notify-send`, usado pelos testes e alerta do timer)
 
 ### Captura de tela, cores, área de transferência e prateleira (Shelf)
@@ -24,6 +24,7 @@ Versões testadas: **Hyprland 0.57.2** (config Lua), **Noctalia 5.8.0**, **Quick
 - `slurp`
 - `hyprpicker`
 - `wl-clipboard`
+- `xdg-utils` (`xdg-open`, usado pela Prateleira)
 - `curl`
 - `file`
 - `python`
@@ -75,7 +76,7 @@ Alguns pacotes já existem pré-compilados nos repositórios do **CachyOS** (`ca
 ```sh
 sudo pacman -S --needed \
   hyprland xdg-desktop-portal-hyprland quickshell noctalia \
-  playerctl pipewire libnotify grim slurp hyprpicker wl-clipboard \
+  playerctl pipewire-audio libnotify grim slurp hyprpicker wl-clipboard xdg-utils \
   curl file python kitty fish fastfetch stow \
   ttf-hack-nerd breeze-icons adwaita-cursors \
   base-devel git pixman libdrm hyprutils hyprlang aquamarine lua mesa
@@ -86,7 +87,7 @@ sudo pacman -S --needed \
 # 1. Oficiais
 sudo pacman -S --needed \
   hyprland xdg-desktop-portal-hyprland quickshell \
-  playerctl pipewire libnotify grim slurp hyprpicker wl-clipboard \
+  playerctl pipewire-audio libnotify grim slurp hyprpicker wl-clipboard xdg-utils \
   curl file python kitty fish fastfetch stow \
   ttf-hack-nerd breeze-icons adwaita-cursors \
   base-devel git pixman libdrm hyprutils hyprlang aquamarine lua mesa
