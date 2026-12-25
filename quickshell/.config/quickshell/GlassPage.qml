@@ -167,7 +167,7 @@ Flickable {
                     }
                     Text { text: Math.round(Settings.blurRadius) + " px"; color: Theme.textDim; font.family: Theme.font; font.pixelSize: 13; anchors.verticalCenter: parent.verticalCenter }
                 }
-                Hint { width: parent.width; text: Tr.tr("Матовость: 0% — прозрачное, 100% — сплошной тёмный тон. Всё меняется сразу на панели, в острове и всплывашках.") }
+                Hint { width: parent.width; text: Tr.tr("Матовость: 0% — прозрачное, 100% — сплошной тёмный тон. Всё меняется сразу в острове и всплывашках.") }
             }
         }
 

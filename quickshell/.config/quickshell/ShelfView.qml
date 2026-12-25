@@ -35,7 +35,7 @@ Rectangle {
         RowLayout {
             Layout.fillWidth: true
             Text {
-                text: Tr.tr("Полка") + (ShelfStore.count ? "  " + ShelfStore.count : "") + (ShelfStore.busy ? Tr.tr("  · сохраняю…") : "")
+                text: Tr.tr("Полка") + (ShelfStore.count ? "  " + ShelfStore.count : "") + (ShelfStore.busy ? " " + Tr.tr(" · сохраняю…") : "")
                 color: Theme.text
                 font.family: Theme.font; font.pixelSize: 14; font.weight: Font.DemiBold
                 Layout.fillWidth: true
@@ -51,7 +51,7 @@ Rectangle {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
             text: drop.containsDrag ? Tr.tr("Отпустите — положу на полку")
-                                    : Tr.tr("Перетащите сюда файлы, картинки, ссылки или текст (можно и на свёрнутый остров). Окно — Super+D.")
+                                    : Tr.tr("Перетащите сюда файлы, картинки, ссылки или текст (можно и на свёрнутый остров).")
             color: Theme.textDim
             font.family: Theme.font; font.pixelSize: 12
         }

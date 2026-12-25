@@ -85,7 +85,7 @@ Flickable {
             Toggle {
                 glass: cCenter.surface
                 label: Tr.tr("Полка")
-                hint: Tr.tr("Файлы, картинки и ссылки с сайтов, текст — перетащите на остров; окно — Super+D. Потом щелчок открывает (окно возвращает), а предмет можно утащить в программу.")
+                hint: Tr.tr("Файлы, картинки, ссылки и текст — перетащите на остров (окна — через IPC shelf stashWindow). Щелчок открывает или возвращает окно, предмет можно утащить в программу.")
                 checked: Settings.centerShelf
                 onToggled: v => Settings.centerShelf = v
             }
@@ -175,7 +175,7 @@ Flickable {
             Hint {
                 width: parent.width
                 text: LyrxStore.connected ? Tr.tr("LyrX подключён: ") + (LyrxStore.title || Tr.tr("трек без названия"))
-                    : Tr.tr("LyrX не отвечает: он не запущен или ещё без поддержки оболочки.")
+                    : Tr.tr("LyrX отключён (используется только MPRIS).")
             }
         }
 

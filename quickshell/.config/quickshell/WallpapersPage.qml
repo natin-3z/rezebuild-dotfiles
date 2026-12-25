@@ -107,7 +107,7 @@ Flickable {
                         anchors.verticalCenter: parent.verticalCenter
                     }
                     Text {
-                        text: Tr.plural(files.count, "картинка", "картинки", "картинок", "image", "images")
+                        text: Tr.plural(files.count, "картинка", "картинки", "картинок", "image", "images", "imagem", "imagens")
                         color: Theme.textDim
                         font.family: Theme.font; font.pixelSize: 12
                         anchors.verticalCenter: parent.verticalCenter

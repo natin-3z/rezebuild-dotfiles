@@ -22,13 +22,12 @@ Flickable {
             ["Super + 1…4", Tr.tr("Перейти на стол")],
             ["Super + Shift + 1…4", Tr.tr("Перенести окно на стол")],
             ["Super + Ctrl + ← / →", Tr.tr("Соседний стол")],
-            ["Super + S", Tr.tr("Блокнот (скрытый стол)")], ["Super + Alt + S", Tr.tr("Убрать окно в блокнот")], ["Super + D", Tr.tr("Окно на полку (вернуть — щелчком на полке)")] ] },
+            ["Super + S", Tr.tr("Блокнот (скрытый стол)")] ] },
         { name: Tr.tr("Система"), keys: [
-            ["Super + Shift + S", Tr.tr("Снимок области сразу в буфер")],
+            ["Super + Shift + S", Tr.tr("Снимок области в редакторе (swash)")],
             ["Super + Ctrl + Shift + S", Tr.tr("Снимок экрана")],
-            ["Print", Tr.tr("Снимок области с редактором")],
-            ["Super + I", Tr.tr("Настройки оболочки")], ["Super + Shift + C", Tr.tr("Пипетка")],
-            ["Super + L", Tr.tr("Заблокировать")], ["Super + Alt + C", Tr.tr("Меню выхода")], ["Alt + Shift", Tr.tr("Сменить раскладку")], ["Ctrl + Alt + Del", Tr.tr("Выйти из Hyprland")] ] }
+            ["Super + I", Tr.tr("Настройки оболочки")], ["Super + P", Tr.tr("Пипетка")],
+            ["Super + L", Tr.tr("Заблокировать")], ["Super + Alt + C", Tr.tr("Меню выхода")] ] }
     ]
 
     Column {

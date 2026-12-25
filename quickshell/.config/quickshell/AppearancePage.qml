@@ -74,7 +74,7 @@ Item {
                 Text {
                     width: parent.width
                     wrapMode: Text.WordWrap
-                    text: Tr.tr("Светлая тема меняет стекло острова, панели, всплывашек, лаунчера и этого окна. Меню выхода остаётся тёмным.")
+                    text: Tr.tr("Светлая и тёмная темы меняют стекло острова, этого окна и синхронизируют оформление Noctalia.")
                     color: Theme.textDim; font.family: Theme.font; font.pixelSize: 12
                 }
             }

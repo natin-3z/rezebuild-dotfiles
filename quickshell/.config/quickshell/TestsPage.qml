@@ -43,17 +43,13 @@ Flickable {
         ] },
         { title: Tr.tr("Эффекты"), items: [
             { name: Tr.tr("Волна"), hint: Tr.tr("Без уведомления, по центру сверху"), act: () => root.run("qs ipc call gather play") },
-            { name: Tr.tr("Остров"), hint: Tr.tr("Открыть/закрыть панель (как Super+N)"), act: () => root.run("qs ipc call island toggle") },
-            { name: Tr.tr("Раскладка"), hint: Tr.tr("Всплывашка смены языка"), act: () => root.run("qs ipc call osd layout") },
-            { name: Tr.tr("Громкость"), hint: Tr.tr("Всплывашка громкости"), act: () => root.run("qs ipc call osd volume") },
-            { name: Tr.tr("Лаунчер"), hint: Tr.tr("Как Alt+Space"), act: () => root.run("qs ipc call launcher open") },
-            { name: Tr.tr("Меню выхода"), hint: Tr.tr("Волна Sweep, без выключения"), act: () => root.run("qs ipc call power demo") }
+            { name: Tr.tr("Остров"), hint: Tr.tr("Открыть/закрыть панель (как Super+N)"), act: () => root.run("qs ipc call island toggle") }
         ] },
         { title: Tr.tr("Разное"), items: [
             { name: Tr.tr("Таймер 10 с"), hint: Tr.tr("Отсчёт у часов, потом уведомление со звуком"), act: () => TimerStore.start(10) },
             { name: Tr.tr("Звук таймера"), hint: Tr.tr("Только звук"), act: () => root.run("pw-play /usr/share/sounds/freedesktop/stereo/alarm-clock-elapsed.oga") },
-            { name: Tr.tr("Снимок области"), hint: Tr.tr("Как Super+Shift+S — экран замирает, снимок в буфер"), act: () => root.run("sleep 0.3; $HOME/.local/bin/shot") },
-            { name: Tr.tr("Перезапуск оболочки"), hint: Tr.tr("Если что-то зависло"), act: () => root.run("setsid -f sh -c 'if pgrep -x qs-run >/dev/null; then pkill -KILL -x qs; pkill -KILL -x quickshell; else qs kill; sleep 1; hyprctl dispatch \"hl.dsp.exec_cmd(\\\"$HOME/.local/bin/qs-run\\\")\"; fi' >/dev/null 2>&1") }
+            { name: Tr.tr("Снимок области"), hint: Tr.tr("Как Super+Shift+S — выбор области и открытие в редакторе (swash)"), act: () => root.run("sleep 0.3; noctalia msg screenshot-region") },
+            { name: Tr.tr("Перезапуск оболочки"), hint: Tr.tr("Если что-то зависло"), act: () => root.run("setsid -f sh -c 'qs kill; sleep 0.5; exec env QS_LAYER_GLASS=1 qs' >/dev/null 2>&1") }
         ] }
     ]
 
