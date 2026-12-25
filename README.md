@@ -211,13 +211,13 @@ Verified directly against [`hypr/.config/hypr/config/binds.lua`](hypr/.config/hy
 |---|---|
 | `Super + Q` / `Super + Escape` | Close active window / force-kill target (`hyprctl kill`) |
 | `Super + F` / `Super + D` | True fullscreen / maximized fullscreen (`mode = 1`) |
-| `Super + Alt + Space` / `Super + J` | Toggle float-tile / toggle split |
+| `Super + Alt + Space` / `Super + J` | Toggle floating window / toggle split |
 | `Super + Arrows` / `Alt + Tab` | Move focus / cycle next window |
 | `Super + Shift + Arrows` | Move window directionally |
 | `Super + LMB` / `Super + RMB` | Drag / resize window |
 | `Super + 1…4` / `Super + Ctrl + 1…4` | Focus workspace (absolute / monitor-relative) |
 | `Super + Ctrl + Left / Right / Down` | Previous / next / empty workspace on monitor |
-| `Super + Ctrl + Shift + 1…4` *(or `Left` / `Right`)* | Move window to workspace (`Super + Shift + Alt + 1…4` without following) |
+| `Super + Shift + 1…4` / `Super + Ctrl + Shift + 1…4` *(or `Left` / `Right`)* | Move window to workspace (absolute / monitor-relative; `Super + Shift + Alt + 1…4` without following) |
 | `Super + Scroll` / `Super + Shift + Scroll` | Switch workspace / move window across monitors |
 | `Super + S` | Toggle special workspace (scratchpad) |
 | `XF86Audio*` / `XF86MonBrightness*` | Volume, mute, mic mute, media playback, and brightness *(works while locked)* |

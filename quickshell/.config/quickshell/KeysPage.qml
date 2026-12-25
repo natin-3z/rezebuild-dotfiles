@@ -19,15 +19,16 @@ Flickable {
             [Tr.tr("Super + стрелки"), Tr.tr("Фокус")], [Tr.tr("Super + Shift + стрелки"), Tr.tr("Передвинуть окно")],
             [Tr.tr("Super + мышь"), Tr.tr("Тащить (ЛКМ) / размер (ПКМ)")] ] },
         { name: Tr.tr("Рабочие столы"), keys: [
-            ["Super + 1…9", Tr.tr("Перейти на стол")], ["Ctrl + F1…F4", Tr.tr("Перейти на стол")],
-            ["Super + Shift + 1…9", Tr.tr("Перенести окно на стол")], ["Ctrl + Shift + F1…F4", Tr.tr("Перенести окно на стол")],
-            ["Ctrl + Shift + ← / →", Tr.tr("Перенести окно на соседний стол")], ["Super + Ctrl + ← / →", Tr.tr("Соседний стол")],
+            ["Super + 1…4", Tr.tr("Перейти на стол")],
+            ["Super + Shift + 1…4", Tr.tr("Перенести окно на стол")],
+            ["Super + Ctrl + ← / →", Tr.tr("Соседний стол")],
             ["Super + S", Tr.tr("Блокнот (скрытый стол)")], ["Super + Alt + S", Tr.tr("Убрать окно в блокнот")], ["Super + D", Tr.tr("Окно на полку (вернуть — щелчком на полке)")] ] },
         { name: Tr.tr("Система"), keys: [
             ["Super + Shift + S", Tr.tr("Снимок области сразу в буфер")],
-        ["Print", Tr.tr("Снимок области с редактором")],
-        ["Super + I", Tr.tr("Настройки оболочки")], ["Shift + Print", Tr.tr("Снимок экрана")], ["Super + Shift + C", Tr.tr("Пипетка")],
-            ["Super + L", Tr.tr("Заблокировать")], ["Super + Esc", Tr.tr("Меню выхода")], ["Alt + Shift", Tr.tr("Сменить раскладку")], ["Ctrl + Alt + Del", Tr.tr("Выйти из Hyprland")] ] }
+            ["Super + Ctrl + Shift + S", Tr.tr("Снимок экрана")],
+            ["Print", Tr.tr("Снимок области с редактором")],
+            ["Super + I", Tr.tr("Настройки оболочки")], ["Super + Shift + C", Tr.tr("Пипетка")],
+            ["Super + L", Tr.tr("Заблокировать")], ["Super + Alt + C", Tr.tr("Меню выхода")], ["Alt + Shift", Tr.tr("Сменить раскладку")], ["Ctrl + Alt + Del", Tr.tr("Выйти из Hyprland")] ] }
     ]
 
     Column {

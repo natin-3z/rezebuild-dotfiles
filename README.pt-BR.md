@@ -211,13 +211,13 @@ Confirmados diretamente em [`hypr/.config/hypr/config/binds.lua`](hypr/.config/h
 |---|---|
 | `Super + Q` / `Super + Escape` | Fechar janela ativa / encerrar alvo clicado (`hyprctl kill`) |
 | `Super + F` / `Super + D` | Tela cheia real / tela cheia maximizada (`mode = 1`) |
-| `Super + Alt + Space` / `Super + J` | Alternar flutuante-lado a lado / alternar divisão |
+| `Super + Alt + Space` / `Super + J` | Alternar janela flutuante / alternar divisão |
 | `Super + Setas` / `Alt + Tab` | Mover foco / alternar próxima janela |
 | `Super + Shift + Setas` | Mover janela na direção escolhida |
 | `Super + Botão Esq.` / `Botão Dir.` | Arrastar / redimensionar janela com o mouse |
 | `Super + 1…4` / `Super + Ctrl + 1…4` | Focar workspace (absoluto / relativo ao monitor) |
 | `Super + Ctrl + Esq. / Dir. / Baixo` | Workspace anterior / próximo / vazio no monitor |
-| `Super + Ctrl + Shift + 1…4` *(ou `Esq.` / `Dir.`)* | Mover janela para workspace (`Super + Shift + Alt + 1…4` sem seguir) |
+| `Super + Shift + 1…4` / `Super + Ctrl + Shift + 1…4` *(ou `Esq.` / `Dir.`)* | Mover janela para workspace (absoluto / relativo ao monitor; `Super + Shift + Alt + 1…4` sem seguir) |
 | `Super + Scroll` / `Super + Shift + Scroll` | Trocar workspace / mover janela entre monitores |
 | `Super + S` | Alternar workspace especial (scratchpad) |
 | `XF86Audio*` / `XF86MonBrightness*` | Volume, mudo, microfone, mídia e brilho *(funcionam na tela bloqueada)* |
