@@ -2,9 +2,9 @@
 
 # rezebuild-dotfiles
 
-**`v2.0 — Liquid State` · Dotfiles portáveis (GNU Stow) para Hyprland (Lua) + Liquid Glass Global e Híbrido + Dynamic Island Multilíngue (`pt-BR` / `EN` / `RU`) + Noctalia Glassy**
+**`v2.1 — Liquid State` · Dotfiles portáveis (GNU Stow) para Hyprland (Lua) + Liquid Glass Global e Híbrido + Dynamic Island Multilíngue (`pt-BR` / `EN` / `RU`) + Noctalia Glassy**
 
-![Release](https://img.shields.io/badge/Release-v2.0%20%E2%80%94%20Liquid%20State-0A84FF?style=for-the-badge)
+![Release](https://img.shields.io/badge/Release-v2.1%20%E2%80%94%20Liquid%20State-0A84FF?style=for-the-badge)
 ![Distro](https://img.shields.io/badge/Distro-CachyOS%20%2F%20Arch-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)
 ![Hyprland](https://img.shields.io/badge/Hyprland-0.57.2-58E1FF?style=for-the-badge)
 ![Noctalia](https://img.shields.io/badge/Noctalia-5.8.0-8B5CF6?style=for-the-badge)
@@ -17,10 +17,29 @@
 
 ---
 
-## Screenshots
+## Evolução Visual e Temas (`v1.0` → `v2.1`)
+
+| `v1.0` — Interface padrão do Hyprland no CachyOS (Sem Refração) | `v2.1` — Modo Claro | `v2.1` — Modo Escuro |
+| :---: | :---: | :---: |
+| ![v1.0 Interface padrão do Hyprland no CachyOS](screenshots/first_ver/before-noctalia-shell.png) | ![v2.1 Modo Claro](screenshots/pt-BR/whitemode.png) | ![v2.1 Modo Escuro](screenshots/pt-BR/darkmode.png) |
+
+Da interface padrão opaca da `v1.0` para o `v2.1 — Liquid State`, o desktop ganha refração GLESv2 em tempo real nas janelas e camadas, com sincronia bidirecional Claro ↔ Escuro entre o Quickshell (`Super + I`), o Noctalia (`Super + Z`) e os templates GTK/Qt.
+
+<details>
+<summary>Mais capturas da v1.0 (Desktop e Configurações do Noctalia)</summary>
+
+| `v1.0` — Desktop | `v1.0` — Configurações do Noctalia (`Super + Z`) |
+| :---: | :---: |
+| ![v1.0 Desktop](screenshots/first_ver/before-desktop.png) | ![v1.0 Configurações do Noctalia](screenshots/first_ver/before-noctalia-settings.png) |
+
+</details>
+
+---
+
+## Screenshots (`v2.1 — Liquid State`)
 
 <p align="center">
-  <img src="screenshots/pt-BR/desktop.png" alt="Visão geral do desktop com cápsulas glassy do Noctalia e Dynamic Island" width="100%" />
+  <img src="screenshots/pt-BR/heroshoot.png" alt="Visão geral do desktop v2.1 Liquid State com cápsulas glassy do Noctalia e Dynamic Island" width="100%" />
 </p>
 
 | Dynamic Island (`Super + N`) | Configurações (`Super + I`) |
@@ -31,30 +50,22 @@
 | :---: | :---: |
 | ![Lançador](screenshots/pt-BR/launcher.png) | ![Tela de bloqueio](screenshots/pt-BR/lock.png) |
 
+<p align="center">
+  <img src="screenshots/pt-BR/tile.png" alt="Janelas em tiling exibindo refração global do hypr-liquid-glass" width="100%" />
+</p>
+<p align="center"><em>Fluxo com janelas em tiling e refração global ao vivo do <code>hypr-liquid-glass</code> entre camadas e aplicativos.</em></p>
+
 > **Interface multilíngue:** a Dynamic Island e a janela de Configurações alternam ao vivo entre **Português do Brasil (`pt-BR`)**, **Inglês (`en`)** e **Russo (`ru`)** em `Super + I` → **Aparência**, ou já na instalação via `./install.sh` (`--lang` ou menu interativo).
 
 ---
 
 ## Destaques
 
-- **Liquid glass global nas janelas + modo híbrido nas shells:**
-  - Refração em toda a projeção das janelas comuns via `active_opacity = 0.95` / `inactive_opacity = 0.85` ([`decorations.lua`](hypr/.config/hypr/config/decorations.lua)) e calibração óptica (`clarity = 0.52`, `magnify = 0.035`, `bevel = 44`, `saturation = 1.22`) em [`hyprland.lua`](hypr/.config/hypr/hyprland.lua).
-  - Opt-out simples por aplicativo em [`windowrules.lua`](hypr/.config/hypr/config/windowrules.lua) com `hl.window_rule({ match = { class = "^(meu-app)$" }, opacity = "1.0 override" })`; em GPUs integradas, reduza `decoration.blur.passes` de `4` para `2`–`3`.
-  - O arquivo `shell-generated.lua` (sliders da aba `Super + I` → *Janelas*) permanece intencionalmente desconectado na `v2.0` para não sobrescrever o vidro global.
-  - A Dynamic Island (`quickshell-glass-*`) usa o modo **Exact** do `hypr-liquid-glass`, enquanto cápsulas e painéis do Noctalia (`noctalia-*`) recebem refração por alfa (`drawLayerGlass` calibrado com `layer_blur = 0.22` e `layer_saturation = 1.22`) simultaneamente via [`patches/hypr-liquid-glass-hybrid.patch`](patches/hypr-liquid-glass-hybrid.patch).
-- **Dynamic Island isolada e multilíngue (`auto`, `pt-BR`, `EN`, `RU`):**
-  - Pílula recolhida no topo central com data/relógio 24h e equalizador MPRIS colorido pela capa do álbum (`LyrxStore` desativado para manter os logs limpos e sem warnings de polling).
-  - Painel expandido (`Super + N`): player MPRIS com cor da capa, **Prateleira** (arrastar e soltar arquivos, imagens, links e textos), **Timer** (`1 m` a `1 h`), calendário mensal expansível e histórico de notificações com onda na tela.
-- **Sincronia bidirecional Claro ↔ Escuro e menus em vidro real (`Super + I` / `Super + Z`):**
-  - Alternar **Escuro / Claro** tanto no Quickshell (`Super + I` → **Aparência**) quanto no Noctalia (`Super + Z` / Central de Controle) sincroniza ambas as interfaces, as cápsulas (`surface_container`) e os templates GTK/Qt automaticamente.
-  - [`SettingsApp.qml`](quickshell/.config/quickshell/SettingsApp.qml) desliga a miniatura estática do papel de parede quando o `hypr-liquid-glass` está ativo para refratar ao vivo o que estiver realmente atrás da janela, enquanto [`Wall.qml`](quickshell/.config/quickshell/Wall.qml) segue lendo o wallpaper do Noctalia (`~/.local/state/noctalia/settings.toml`) nos cards de prévia.
-  - A janela de Configurações do Noctalia (`Super + Z`) combina `settings_window_translucent = true` com regra de classe independente de idioma (`0.82 / 0.76`) para manter contraste limpo nos dois temas.
-- **Noctalia enxuto, glassy e sem redundâncias:**
-  - Barra em cápsulas flutuantes (`background_opacity = 0.0`, `capsule = true`, `capsule_opacity = 0.28`, `center = []`, `dead_zone.click_through = true`) e painéis sem halo escuro (`shadow = false`, `popup_shadows = false`) para bordas nítidas no shader.
-  - Relógio duplicado, widget de mídia na barra e OSD de troca de faixa (`osd.kinds.media = false`) desativados, mantendo os OSDs de volume e brilho ativos.
-  - Daemon de notificações do Noctalia desligado (`notification.enable_daemon = false`) e aba de Notificações oculta no painel lateral (`control_center.hidden_tabs = [ "notifications" ]`), deixando `org.freedesktop.Notifications` exclusivo para o Quickshell.
-- **Amigável a jogos em tela cheia:**
-  - Em fullscreen opaco, a ilha na camada superior fica oculta, ondas de notificação são bloqueadas e efeitos extras pausam automaticamente.
+- **Liquid Glass global e híbrido:** refração GLESv2 em tempo real em janelas comuns, cápsulas/painéis do Noctalia e camadas em modo Exact do Quickshell via [`patches/hypr-liquid-glass-hybrid.patch`](patches/hypr-liquid-glass-hybrid.patch), com opt-out simples por aplicativo em [`windowrules.lua`](hypr/.config/hypr/config/windowrules.lua).
+- **Dynamic Island isolada e multilíngue (`auto`, `pt-BR`, `EN`, `RU`):** pílula no topo central com relógio 24h e equalizador MPRIS que expande (`Super + N`) em controles de mídia, Prateleira arrastar-e-soltar, Timer, Calendário e ondas de notificação — com auto-recuperação ao religar o monitor.
+- **Sincronia bidirecional Claro ↔ Escuro:** alternar entre Escuro e Claro no Quickshell (`Super + I`) ou no Noctalia (`Super + Z` / Central de Controle) mantém ambas as shells, as cápsulas, as janelas translúcidas de configurações e os templates GTK/Qt sincronizados automaticamente.
+- **Noctalia enxuto, glassy e sem redundâncias:** barra em cápsulas translúcidas flutuantes com centro *click-through*; relógio duplicado, widget de mídia na barra, OSD de troca de faixa e daemon/aba de notificações do Noctalia ficam desativados para o Quickshell assumir `org.freedesktop.Notifications` sem disputa.
+- **Amigável a jogos em tela cheia:** em fullscreen opaco, a ilha na camada superior é ocultada, ondas de notificação são bloqueadas e efeitos extras pausam automaticamente.
 
 ---
 
@@ -73,30 +84,33 @@ Testado em **CachyOS / Arch Linux**:
 Veja a lista curada de pacotes oficiais e AUR em [`DEPENDENCIES.md`](DEPENDENCIES.md).
 
 ### Notas de compatibilidade
-- **Distros:** o `install.sh` e o pacman hook foram feitos para **Arch Linux / CachyOS**. Em outras distros com Hyprland `0.57+` (Lua), Quickshell `0.3+` e Noctalia `5.8+`, aplique os pacotes com GNU Stow e compile `~/src/hypr-liquid-glass` manualmente.
+- **Distros:** o `install.sh` e o pacman hook foram feitos para **Arch Linux / CachyOS**. Em outras distros com Hyprland `0.57+` (Lua), Quickshell `0.3+` e Noctalia `5.8+`, aplique os pacotes com GNU Stow (`--no-folding`), copie os arquivos de `templates/` e compile `~/src/hypr-liquid-glass` manualmente.
 - **NVIDIA:** as variáveis de ambiente para GPU NVIDIA (`GBM_BACKEND`, `__GLX_VENDOR_LIBRARY_NAME`, `LIBVA_DRIVER_NAME`, `__GL_GSYNC_ALLOWED`) vêm comentadas por padrão em [`hypr/.config/hypr/config/environment.lua`](hypr/.config/hypr/config/environment.lua) — descomente conforme o seu hardware.
-- **Layout de teclado:** revise `kb_layout` e `kb_variant` em [`hypr/.config/hypr/config/inputs.lua`](hypr/.config/hypr/config/inputs.lua) (o padrão atual é `us` / `intl`).
+- **Layout de teclado e UWSM:** revise `kb_layout` e `kb_variant` em [`hypr/.config/hypr/config/inputs.lua`](hypr/.config/hypr/config/inputs.lua) (padrão `us` / `intl`). O prefixo de sessão UWSM é autodetectado em [`binds.lua`](hypr/.config/hypr/config/binds.lua).
 
----
-
-## Estrutura GNU Stow do repositório
+<details>
+<summary>Estrutura GNU Stow do repositório</summary>
 
 ```text
 ~/dotfiles/
-├── hypr/.config/hypr/              # Config Lua do Hyprland (hyprland.lua, config/*.lua, shell-settings.json, xdph.conf)
+├── hypr/.config/hypr/              # Config Lua do Hyprland (hyprland.lua, config/*.lua, xdph.conf)
 ├── quickshell/.config/quickshell/  # Dynamic Island isolada + traduções pt-BR/EN/RU + shaders de vidro
 ├── noctalia/.config/noctalia/      # Barra em cápsulas glassy + daemon/aba de notificações e OSD de mídia desativados
-├── kitty/.config/kitty/            # Config visual translúcida do Kitty + tema Noctalia
+├── kitty/.config/kitty/            # Config visual translúcida do Kitty (inclui tema dinâmico do Noctalia)
 ├── fish/.config/fish/              # Config portável do Fish (compatível com Arch e CachyOS)
 ├── local-bin/.local/bin/           # Script auxiliar rebuild-hypr-liquid-glass
+├── templates/                      # Templates de arquivos mutáveis em runtime (shell-settings.json, kitty-noctalia.conf)
 ├── patches/                        # Patch híbrido do liquid-glass + BASE_COMMIT.txt
 ├── hooks/                          # Template de pacman hook (90-rebuild-hypr-liquid-glass.hook.in)
-├── screenshots/                    # Galerias de capturas por idioma (en/ e pt-BR/)
+├── screenshots/                    # Galerias visuais (first_ver/, en/ e pt-BR/)
 ├── DEPENDENCIES.md                 # Lista curada de pacotes (oficiais e AUR)
-├── install.sh                      # Instalador seguro com backup, --dry-run e seletor de idioma
+├── THIRD-PARTY.md                  # Atribuições completas e textos integrais das licenças MIT de terceiros
+├── install.sh                      # Instalador seguro (Stow --no-folding, backups, templates e --lang)
 ├── README.md                       # Documentação em inglês
 └── README.pt-BR.md                 # Documentação em português do Brasil
 ```
+
+</details>
 
 ---
 
@@ -131,8 +145,8 @@ Instalação não-interativa definindo o idioma direto pela flag:
 
 Ou execute por etapas:
 ```sh
-./install.sh --stow          # Move arquivos conflitantes para ~/.local/state/dotfiles-backup-<ts>/ e roda GNU Stow
-./install.sh --lang pt-BR    # Atualiza apenas o idioma persistido em shell-settings.json
+./install.sh --stow          # Move conflitos para ~/.local/state/dotfiles-backup-<ts>/, aplica stow --no-folding e inicializa templates/
+./install.sh --lang pt-BR    # Atualiza apenas o idioma persistido em ~/.config/hypr/shell-settings.json
 ./install.sh --build-plugin  # Clona hypr-liquid-glass no BASE_COMMIT, aplica o patch híbrido e compila o .so
 ./install.sh --install-hook  # Renderiza e instala /etc/pacman.d/hooks/90-rebuild-hypr-liquid-glass.hook via sudo
 ```
@@ -144,17 +158,16 @@ O `hyprland.lua` carrega `~/src/hypr-liquid-glass/liquid-glass.so` automaticamen
 
 ## Configuração de monitores
 
-O repositório vem com detecção automática (`preferred` / `auto`) para funcionar de imediato em qualquer monitor.
+O repositório vem com detecção automática (`preferred` / `auto`) em [`monitors.lua`](hypr/.config/hypr/config/monitors.lua) para funcionar de imediato em qualquer monitor.
 
 1. Descubra os nomes reais das suas saídas com:
    ```sh
    hyprctl monitors
    ```
-2. **Layout no Hyprland:** edite [`hypr/.config/hypr/config/monitors.lua`](hypr/.config/hypr/config/monitors.lua) usando [`hypr/.config/hypr/config/monitors.lua.example`](hypr/.config/hypr/config/monitors.lua.example) como modelo e, se quiser fixar workspaces por monitor, preencha `MONITOR1` / `MONITOR2` em [`hypr/.config/hypr/config/variables.lua`](hypr/.config/hypr/config/variables.lua).
-3. **Monitor da Dynamic Island (multi-monitor):** por padrão a ilha abre na primeira tela reportada pelo Qt (`Quickshell.screens[0]`). Para travá-la em uma saída específica (ex.: `DP-1`), passe `QS_MONITOR` em [`hypr/.config/hypr/config/autostart.lua`](hypr/.config/hypr/config/autostart.lua):
-   ```lua
-   hl.exec_cmd("env QS_LAYER_GLASS=1 QS_MONITOR=DP-1 qs")
-   ```
+2. **Overrides locais da máquina (sem sujar o Git):** crie `~/.config/hypr/config/local.lua` (ignorado pelo Git e carregado via `pcall(require, "config.local")` em [`hyprland.lua`](hypr/.config/hypr/hyprland.lua)) usando [`hypr/.config/hypr/config/monitors.lua.example`](hypr/.config/hypr/config/monitors.lua.example) como referência:
+   - Defina `MONITOR1` / `MONITOR2` / `PRIMARY_MONITOR` para vincular workspaces por saída.
+   - Defina `LOCAL_MONITORS = true` junto com suas regras `hl.monitor(...)` para pular o fallback genérico de `monitors.lua`.
+   - Defina `QS_MONITOR = "DP-1"` (sua saída desejada) — o [`autostart.lua`](hypr/.config/hypr/config/autostart.lua) repassa a variável ao Quickshell automaticamente em vez de usar `Quickshell.screens[0]`.
 
 ---
 
@@ -178,19 +191,27 @@ Plugins C++ do Hyprland precisam ser compilados exatamente contra a ABI da vers�
 
 Confirmados diretamente em [`hypr/.config/hypr/config/binds.lua`](hypr/.config/hypr/config/binds.lua):
 
-### Dynamic Island e Noctalia
 | Atalho | Ação |
 |---|---|
 | `Super + N` | Abrir/fechar painel central da Dynamic Island (Mídia, Prateleira, Timer, Calendário, Notificações) |
 | `Super + I` | Abrir/fechar configurações do vidro e da Dynamic Island (`pt-BR` / `EN` / `RU`) |
 | `Super + Space` | Lançador de aplicativos do Noctalia |
-| `Super + .` | Seletor de emojis do Noctalia (`launcher /emo`) |
 | `Super + X` | Central de controle do Noctalia |
 | `Super + Z` | Configurações do Noctalia |
-| `Super + Tab` | Alternador de janelas do Noctalia |
-| `Super + V` | Histórico da área de transferência (Noctalia) |
-| `Super + Shift + W` | Seletor de papel de parede (Noctalia) |
 | `Super + L` | Bloquear sessão (Noctalia) |
+| `Super + Shift + S` | Captura de região (abre no editor `swash`) |
+| `Super + V` | Histórico da área de transferência (Noctalia) |
+| `Super + S` | Alternar workspace especial (scratchpad) |
+
+<details>
+<summary>Todos os atalhos (Aplicativos, Janelas, Workspaces, Mídia e Hardware)</summary>
+
+### Extras do Noctalia
+| Atalho | Ação |
+|---|---|
+| `Super + .` | Seletor de emojis do Noctalia (`launcher /emo`) |
+| `Super + Tab` | Alternador de janelas do Noctalia |
+| `Super + Shift + W` | Seletor de papel de parede (Noctalia) |
 | `Super + Alt + C` | Menu de sessão / energia (Noctalia) |
 
 ### Aplicativos e utilitários
@@ -202,11 +223,10 @@ Confirmados diretamente em [`hypr/.config/hypr/config/binds.lua`](hypr/.config/h
 | `Super + T` | Editor de texto (`gnome-text-editor`) |
 | `Super + C` / `XF86Calculator` | Calculadora (`gnome-calculator`) |
 | `Ctrl + Shift + Escape` | Monitor do sistema (`kitty -e btop`) |
-| `Super + Shift + S` | Captura de região (Noctalia) |
-| `Super + Ctrl + Shift + S` | Captura de tela cheia (Noctalia) |
+| `Super + Ctrl + Shift + S` | Captura de tela inteira (Noctalia) |
 | `Super + P` | Seletor de cor (`hyprpicker -a -n`) |
 
-### Janelas, workspaces e hardware
+### Janelas, workspaces, mouse e hardware
 | Atalho | Ação |
 |---|---|
 | `Super + Q` / `Super + Escape` | Fechar janela ativa / encerrar alvo clicado (`hyprctl kill`) |
@@ -219,22 +239,28 @@ Confirmados diretamente em [`hypr/.config/hypr/config/binds.lua`](hypr/.config/h
 | `Super + Ctrl + Esq. / Dir. / Baixo` | Workspace anterior / próximo / vazio no monitor |
 | `Super + Shift + 1…4` / `Super + Ctrl + Shift + 1…4` *(ou `Esq.` / `Dir.`)* | Mover janela para workspace (absoluto / relativo ao monitor; `Super + Shift + Alt + 1…4` sem seguir) |
 | `Super + Scroll` / `Super + Shift + Scroll` | Trocar workspace / mover janela entre monitores |
-| `Super + S` | Alternar workspace especial (scratchpad) |
 | `XF86Audio*` / `XF86MonBrightness*` | Volume, mudo, microfone, mídia e brilho *(funcionam na tela bloqueada)* |
 
-> **Dica:** para adicionar um atalho dedicado enviando a janela ativa para a Prateleira da Dynamic Island, adicione no `binds.lua`:
+> **Dica:** para adicionar um atalho dedicado enviando a janela ativa para a Prateleira da Dynamic Island, adicione em `~/.config/hypr/config/local.lua` (ou `binds.lua`):
 > ```lua
-> hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("qs ipc call shelf stashWindow"))
+> hl.bind("SUPER + SHIFT + D", hl.dsp.exec_cmd("qs ipc call shelf stashWindow"))
 > ```
+
+</details>
 
 ---
 
-## Patch Notes (`v2.0 — Liquid State`)
+<details>
+<summary>Patch Notes (<code>v2.1 — Liquid State</code>)</summary>
 
-- Calibração óptica em tela cheia do `liquid_glass` para janelas e layers (`clarity = 0.52`, `magnify = 0.035`, `bevel = 44`, `layer_blur = 0.22`, `saturation = 1.22`) em `hyprland.lua` (`shell-generated.lua` mantido desconectado por projeto).
-- Sincronia bidirecional de tema Claro ↔ Escuro entre Quickshell (`AppearancePage.qml`) e Noctalia (`hooks.theme_mode_changed`), unificação das cápsulas em `surface_container` e ajuste de contraste dos textos secundários no modo Claro (`Theme.qml`, `GlassCard.qml`).
-- Remoção do papel de parede estático no fundo do `SettingsApp.qml` quando o `hypr-liquid-glass` está ativo e vidro translúcido nas Configurações do Noctalia (`settings_window_translucent = true` + regra por classe `0.82 / 0.76`).
-- Correção pontual do anotador `swash` em locales com vírgula decimal e modo Claro (`env LC_NUMERIC=C` nas chamadas do Noctalia + `opacity = "1.0 override"` em `windowrules.lua`; rode `pkill -x swash` uma vez caso exista instância antiga `dev.lemmy.swash` ativa em background no D-Bus).
+- **Calibração óptica e vidro global nas janelas:** parâmetros ópticos do `liquid_glass` (`clarity = 0.52`, `magnify = 0.035`, `bevel = 44`, `layer_blur = 0.22`, `saturation = 1.22`) em [`hyprland.lua`](hypr/.config/hypr/hyprland.lua) combinados com `active_opacity = 0.95` / `inactive_opacity = 0.85` e `blur.passes = 4` em [`decorations.lua`](hypr/.config/hypr/config/decorations.lua) *(em GPUs integradas, reduza `decoration.blur.passes` para `2`–`3`; adicione `hl.window_rule({ match = { class = "^(meu-app)$" }, opacity = "1.0 override" })` em `windowrules.lua` para opt-out por aplicativo)*.
+- **`shell-generated.lua` desconectado por projeto:** os sliders da aba `Super + I` → *Janelas* permanecem intencionalmente desconectados na `v2.1` para nunca sobrescreverem a calibração global do vidro.
+- **Sincronia Claro ↔ Escuro e Configurações em vidro:** sincronia bidirecional entre Quickshell (`AppearancePage.qml`) e Noctalia (`hooks.theme_mode_changed`), unificação das cápsulas em `surface_container`, ajuste de contraste dos textos secundários no modo Claro (`Theme.qml`, `GlassCard.qml`), remoção do papel de parede estático no fundo de `SettingsApp.qml` com `hypr-liquid-glass` ativo e vidro translúcido nas Configurações do Noctalia (`settings_window_translucent = true` + regra por classe `0.82 / 0.76`).
+- **Auto-recuperação de monitor e limpeza do Quickshell:** `Gather` e `LiveIsland` envolvidos em `Variants` reativo (`shell.qml`) para recriar a Dynamic Island automaticamente após desconexão/reconexão DisplayPort/DPMS; remoção de 17 módulos/shaders não utilizados (`Bar`, `Osd`, `Launcher`, `PowerMenu`, `Sweep`, `dots.frag`, `sweep.frag`), correção dos comandos de `TestsPage.qml` (`noctalia msg screenshot-region` e `env QS_LAYER_GLASS=1 qs`) e alinhamento completo de `KeysPage.qml`, `ShelfView.qml`, `IslandPage.qml`, `WallpapersPage.qml` e `Tr.qml` (paridade 100% EN/pt-BR/RU).
+- **Endurecimento do GNU Stow e overrides locais:** `install.sh` atualizado para `stow --no-folding`, `mkdir -p`, validação de `pkg-config` e `templates/` mutáveis (`shell-settings.json`, `kitty-noctalia.conf`); suporte a `~/.config/hypr/config/local.lua` (`LOCAL_MONITORS`, `QS_MONITOR`) e autodetecção de UWSM em `binds.lua`.
+- **Correção do `swash` em locales com vírgula decimal e modo Claro:** prefixado `env LC_NUMERIC=C` nas chamadas do `swash` no Noctalia e `opacity = "1.0 override"` em `windowrules.lua` *(rode `pkill -x swash` uma vez caso exista instância antiga `dev.lemmy.swash` ativa em background no D-Bus)*.
+
+</details>
 
 ---
 
@@ -252,3 +278,5 @@ Confirmados diretamente em [`hypr/.config/hypr/config/binds.lua`](hypr/.config/h
 - **[nevernight1337-dev/hypr-liquid-glass](https://github.com/nevernight1337-dev/hypr-liquid-glass)** — plugin GLESv2 de refração liquid glass para Hyprland (MIT).
 - **[nevernight1337-dev/hypr-dots](https://github.com/nevernight1337-dev/hypr-dots)** — referência original da Dynamic Island em Quickshell, adaptada aqui em modo isolado e traduzida para `pt-BR` (MIT).
 - **[bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass)** — shaders originais de liquid glass (MIT, veja [`quickshell/.config/quickshell/glass/LICENSE-liquid-glass`](quickshell/.config/quickshell/glass/LICENSE-liquid-glass)).
+
+Para atribuições completas e textos integrais das licenças MIT de terceiros (incluindo `nevernight1337-dev`, Bilal Abdullah Gürşen e GlimmScope / Noman Ijaz), veja [`THIRD-PARTY.md`](THIRD-PARTY.md).
