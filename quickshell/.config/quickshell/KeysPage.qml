@@ -11,9 +11,8 @@ Flickable {
 
     readonly property var groups: [
         { name: Tr.tr("Приложения"), keys: [
-            ["Super + W", Tr.tr("Терминал (Ghostty)")], ["Super + Enter", Tr.tr("Терминал")], ["Alt + Space", Tr.tr("Лаунчер")],
-            ["Super + E", Tr.tr("Файлы")], ["Super + B", "Firefox"], ["Super + Shift + V", Tr.tr("История буфера")],
-            ["Super + N", Tr.tr("Календарь и уведомления")] ] },
+            ["Super + W", Tr.tr("Браузер")], ["Super + Enter", Tr.tr("Терминал")], ["Alt + Space", Tr.tr("Меню приложений")],
+            ["Super + E", Tr.tr("Файлы")], ["Super + N", Tr.tr("Динамический остров")] ] },
         { name: Tr.tr("Окна"), keys: [
             ["Super + Q / Alt + F4", Tr.tr("Закрыть")], ["Super + F", Tr.tr("Во весь экран")], ["Super + M", Tr.tr("Развернуть")],
             ["Super + V", Tr.tr("Плавающее / плитка")], ["Super + J", Tr.tr("Повернуть разбиение")], ["Alt + Tab", Tr.tr("Следующее окно")],
