@@ -11,11 +11,11 @@ Flickable {
 
     readonly property var groups: [
         { name: Tr.tr("Приложения"), keys: [
-            ["Super + W", Tr.tr("Браузер")], ["Super + Enter", Tr.tr("Терминал")], ["Alt + Space", Tr.tr("Меню приложений")],
-            ["Super + E", Tr.tr("Файлы")], ["Super + N", Tr.tr("Динамический остров")] ] },
+            ["Super + W", Tr.tr("Браузер")], ["Super + Enter", Tr.tr("Терминал")], ["Super + Space", Tr.tr("Меню приложений")],
+            ["Super + E", Tr.tr("Файлы")], ["Super + V", Tr.tr("История буфера")], ["Super + N", Tr.tr("Динамический остров")] ] },
         { name: Tr.tr("Окна"), keys: [
-            ["Super + Q / Alt + F4", Tr.tr("Закрыть")], ["Super + F", Tr.tr("Во весь экран")], ["Super + M", Tr.tr("Развернуть")],
-            ["Super + V", Tr.tr("Плавающее / плитка")], ["Super + J", Tr.tr("Повернуть разбиение")], ["Alt + Tab", Tr.tr("Следующее окно")],
+            ["Super + Q / Alt + F4", Tr.tr("Закрыть")], ["Super + F", Tr.tr("Во весь экран")], ["Super + D", Tr.tr("Развернуть")],
+            ["Super + Alt + Space", Tr.tr("Плавающее / плитка")], ["Super + J", Tr.tr("Повернуть разбиение")], ["Alt + Tab", Tr.tr("Следующее окно")],
             [Tr.tr("Super + стрелки"), Tr.tr("Фокус")], [Tr.tr("Super + Shift + стрелки"), Tr.tr("Передвинуть окно")],
             [Tr.tr("Super + мышь"), Tr.tr("Тащить (ЛКМ) / размер (ПКМ)")] ] },
         { name: Tr.tr("Рабочие столы"), keys: [
