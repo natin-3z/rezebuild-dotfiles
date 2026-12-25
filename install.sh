@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Instalador seguro para estes dotfiles (GNU Stow + hypr-liquid-glass + pacman hook).
+# Instalador seguro para estes dotfiles (GNU Stow --no-folding + templates + hypr-liquid-glass + pacman hook).
 # Nunca remove pastas do usuário: qualquer arquivo conflitante em ~/.config ou ~/.local/bin
 # é movido para um backup com timestamp antes de aplicar symlinks.
 
@@ -12,12 +12,15 @@ BASE_META="$DOTFILES_DIR/patches/BASE_COMMIT.txt"
 PATCH_FILE="$DOTFILES_DIR/patches/hypr-liquid-glass-hybrid.patch"
 HOOK_TEMPLATE="$DOTFILES_DIR/hooks/90-rebuild-hypr-liquid-glass.hook.in"
 HOOK_DEST="/etc/pacman.d/hooks/90-rebuild-hypr-liquid-glass.hook"
+TEMPLATE_SHELL_SETTINGS="$DOTFILES_DIR/templates/shell-settings.json"
+TEMPLATE_KITTY_THEME="$DOTFILES_DIR/templates/kitty-noctalia.conf"
 
 DRY_RUN=0
 DO_STOW=0
 DO_PLUGIN=0
 DO_HOOK=0
 LANG_CHOICE=""
+CONFLICTS_FOUND=0
 
 usage() {
     cat <<'EOF'
@@ -30,7 +33,7 @@ AVISO:
 
 Opções:
   --dry-run        Simula as ações escolhidas sem alterar nenhum arquivo
-  --stow           Faz backup de conflitos e aplica os pacotes com GNU Stow
+  --stow           Faz backup de conflitos, aplica GNU Stow (--no-folding) e inicializa templates
   --build-plugin   Clona ~/src/hypr-liquid-glass no commit base, aplica o patch e compila
   --install-hook   Gera e instala o pacman hook em /etc/pacman.d/hooks/ (usa sudo)
   --lang <idioma>  Define o idioma da Dynamic Island (auto, en, pt-BR, ru)
@@ -88,20 +91,60 @@ choose_language() {
     esac
 }
 
+seed_template() {
+    local src="$1"
+    local dest="$2"
+
+    [[ -f "$src" ]] || die "Template não encontrado: $src"
+
+    if [[ -e "$dest" || -L "$dest" ]]; then
+        if [[ -L "$dest" ]]; then
+            local resolved
+            resolved="$(readlink -f "$dest" 2>/dev/null || true)"
+            if [[ "$resolved" == "$DOTFILES_DIR/"* ]]; then
+                if (( DRY_RUN )); then
+                    log "[dry-run] Substituiria symlink mutável $dest por cópia local de $src"
+                else
+                    rm -f "$dest"
+                    mkdir -p "$(dirname "$dest")"
+                    cp "$src" "$dest"
+                    log "Symlink mutável substituído por cópia local: $dest"
+                fi
+                return 0
+            fi
+        fi
+        log "Template preservado (destino já existe): $dest"
+        return 0
+    fi
+
+    if (( DRY_RUN )); then
+        log "[dry-run] Seed de template: $src -> $dest"
+    else
+        mkdir -p "$(dirname "$dest")"
+        cp "$src" "$dest"
+        log "Template inicializado: $dest"
+    fi
+}
+
+seed_templates() {
+    seed_template "$TEMPLATE_SHELL_SETTINGS" "$HOME/.config/hypr/shell-settings.json"
+    seed_template "$TEMPLATE_KITTY_THEME" "$HOME/.config/kitty/themes/noctalia.conf"
+}
+
 apply_language() {
     [[ -n "$LANG_CHOICE" ]] || return 0
 
     local settings_file="$HOME/.config/hypr/shell-settings.json"
     if [[ ! -f "$settings_file" ]]; then
-        settings_file="$DOTFILES_DIR/hypr/.config/hypr/shell-settings.json"
+        seed_template "$TEMPLATE_SHELL_SETTINGS" "$settings_file"
     fi
-    [[ -f "$settings_file" ]] || die "Arquivo não encontrado: $settings_file"
 
     if (( DRY_RUN )); then
         log "[dry-run] Definiria \"language\": \"$LANG_CHOICE\" em $settings_file"
         return 0
     fi
 
+    [[ -f "$settings_file" ]] || die "Arquivo não encontrado: $settings_file"
     command -v python3 >/dev/null 2>&1 || die "python3 é necessário para atualizar shell-settings.json."
 
     python3 - "$settings_file" "$LANG_CHOICE" <<'PYEOF'
@@ -148,11 +191,14 @@ if [[ "${EUID:-$(id -u)}" -eq 0 ]]; then
 fi
 
 if [[ -n "$LANG_CHOICE" ]]; then
-    LANG_CHOICE="$(normalize_language "$LANG_CHOICE")" || die "Idioma inválido: $LANG_CHOICE (use: auto, en, pt-BR ou ru)."
+    if ! normalized_lang="$(normalize_language "$LANG_CHOICE")"; then
+        die "Idioma inválido: $LANG_CHOICE (use: auto, en, pt-BR ou ru)."
+    fi
+    LANG_CHOICE="$normalized_lang"
 fi
 
 if (( DO_STOW == 0 && DO_PLUGIN == 0 && DO_HOOK == 0 )) && [[ -z "$LANG_CHOICE" ]]; then
-    warn "Nenhuma ação selecionada (combine --dry-run com --stow, --build-plugin, --install-hook --lang ou --all)."
+    warn "Nenhuma ação selecionada (combine --dry-run com --stow, --build-plugin, --install-hook, --lang ou --all)."
     usage
     exit 1
 fi
@@ -161,12 +207,66 @@ backup_conflicts_for_pkg() {
     local pkg="$1"
     local backup_root="$2"
     local pkg_dir="$DOTFILES_DIR/$pkg"
+    local -a moved_parent_links=()
 
+    # 1. Proteger diretórios-pai que sejam symlinks (evita mover arquivos de dentro de um alvo externo
+    #    ou manter diretórios dobrados antigos que impeçam --no-folding).
+    while IFS= read -r -d '' srcdir; do
+        local reldir="${srcdir#"$pkg_dir/"}"
+        [[ "$reldir" == "$srcdir" || -z "$reldir" ]] && continue
+        local destdir="$HOME/$reldir"
+
+        local skip_dir=0
+        local p
+        for p in "${moved_parent_links[@]}"; do
+            if [[ "$reldir" == "$p"/* ]]; then
+                skip_dir=1
+                break
+            fi
+        done
+        (( skip_dir )) && continue
+
+        if [[ -L "$destdir" ]]; then
+            local resolved_dir
+            resolved_dir="$(readlink -f "$destdir" 2>/dev/null || true)"
+            CONFLICTS_FOUND=$((CONFLICTS_FOUND + 1))
+            moved_parent_links+=("$reldir")
+            if [[ "$resolved_dir" == "$DOTFILES_DIR/"* ]]; then
+                if (( DRY_RUN )); then
+                    log "[dry-run] Desdobraria symlink de diretório antigo: $destdir (apontava para $resolved_dir)"
+                else
+                    rm "$destdir"
+                    log "Symlink de diretório desdobrado para --no-folding: $destdir"
+                fi
+            else
+                local bdir="$backup_root/$reldir"
+                if (( DRY_RUN )); then
+                    log "[dry-run] Backup de symlink de diretório externo: $destdir -> $bdir"
+                else
+                    mkdir -p "$(dirname "$bdir")"
+                    mv "$destdir" "$bdir"
+                    log "Backup de symlink de diretório salvo: $destdir -> $bdir"
+                fi
+            fi
+        fi
+    done < <(find "$pkg_dir" -mindepth 1 -type d -print0 | sort -z)
+
+    # 2. Fazer backup de arquivos conflitantes no destino.
     while IFS= read -r -d '' src; do
         local rel="${src#"$pkg_dir/"}"
         local dest="$HOME/$rel"
+
+        local under_moved=0
+        local p
+        for p in "${moved_parent_links[@]}"; do
+            if [[ "$rel" == "$p"/* ]]; then
+                under_moved=1
+                break
+            fi
+        done
+        (( under_moved )) && continue
+
         if [[ -e "$dest" || -L "$dest" ]]; then
-            # Se já aponta para dentro de $DOTFILES_DIR, não precisa mover
             if [[ -L "$dest" ]]; then
                 local resolved
                 resolved="$(readlink -f "$dest" 2>/dev/null || true)"
@@ -174,6 +274,7 @@ backup_conflicts_for_pkg() {
                     continue
                 fi
             fi
+            CONFLICTS_FOUND=$((CONFLICTS_FOUND + 1))
             local bdest="$backup_root/$rel"
             if (( DRY_RUN )); then
                 log "[dry-run] Backup: $dest -> $bdest"
@@ -192,6 +293,13 @@ run_stow() {
     local ts backup_root
     ts="$(date +%Y%m%d-%H%M%S)"
     backup_root="$HOME/.local/state/dotfiles-backup-$ts"
+    CONFLICTS_FOUND=0
+
+    if (( DRY_RUN )); then
+        log "[dry-run] Garantiria diretórios base: $HOME/.config, $HOME/.local/bin, $HOME/.local/state"
+    else
+        mkdir -p "$HOME/.config" "$HOME/.local/bin" "$HOME/.local/state"
+    fi
 
     log "Verificando conflitos antes de aplicar GNU Stow (backup em $backup_root)..."
     for pkg in "${STOW_PACKAGES[@]}"; do
@@ -199,18 +307,25 @@ run_stow() {
     done
 
     if (( DRY_RUN )); then
-        log "[dry-run] stow --no --verbose --dir=$DOTFILES_DIR --target=$HOME ${STOW_PACKAGES[*]}"
-        stow --no --verbose --dir="$DOTFILES_DIR" --target="$HOME" "${STOW_PACKAGES[@]}" || true
+        if (( CONFLICTS_FOUND > 0 )); then
+            log "[dry-run] $CONFLICTS_FOUND conflito(s) listado(s) acima seriam movidos para backup antes do stow."
+            log "[dry-run] Executaria: stow --no-folding --restow --verbose --dir=$DOTFILES_DIR --target=$HOME ${STOW_PACKAGES[*]}"
+            log "[dry-run] (Simulação 'stow --no' omitida porque arquivos conflitantes não são movidos em --dry-run.)"
+        else
+            log "[dry-run] Nenhum conflito encontrado. Simulando stow --no-folding:"
+            stow --no-folding --no --verbose --dir="$DOTFILES_DIR" --target="$HOME" "${STOW_PACKAGES[@]}"
+        fi
     else
-        stow --restow --verbose --dir="$DOTFILES_DIR" --target="$HOME" "${STOW_PACKAGES[@]}"
-        log "Pacotes aplicados com GNU Stow."
+        stow --no-folding --restow --verbose --dir="$DOTFILES_DIR" --target="$HOME" "${STOW_PACKAGES[@]}"
+        log "Pacotes aplicados com GNU Stow (--no-folding)."
     fi
 }
 
 run_build_plugin() {
-    command -v git >/dev/null 2>&1  || die "git não encontrado."
-    command -v make >/dev/null 2>&1 || die "make não encontrado (instale base-devel)."
-    command -v g++ >/dev/null 2>&1  || die "g++ não encontrado (instale base-devel)."
+    command -v git >/dev/null 2>&1        || die "git não encontrado."
+    command -v make >/dev/null 2>&1       || die "make não encontrado (instale base-devel)."
+    command -v g++ >/dev/null 2>&1        || die "g++ não encontrado (instale base-devel)."
+    command -v pkg-config >/dev/null 2>&1 || die "pkg-config não encontrado (instale base-devel / pkgconf)."
 
     # shellcheck disable=SC1090
     source "$BASE_META"
@@ -253,8 +368,9 @@ run_build_plugin() {
 run_install_hook() {
     [[ -f "$HOOK_TEMPLATE" ]] || die "Template não encontrado: $HOOK_TEMPLATE"
 
+    local target_user="${USER:-$(id -un)}"
     local rendered
-    rendered="$(sed -e "s|__USER__|$USER|g" -e "s|__HOME__|$HOME|g" "$HOOK_TEMPLATE")"
+    rendered="$(sed -e "s|__USER__|$target_user|g" -e "s|__HOME__|$HOME|g" "$HOOK_TEMPLATE")"
 
     if (( DRY_RUN )); then
         log "[dry-run] Hook gerado para $HOOK_DEST:"
@@ -274,6 +390,7 @@ run_install_hook() {
 
 if (( DO_STOW )); then
     run_stow
+    seed_templates
     choose_language
     apply_language
 elif [[ -n "$LANG_CHOICE" ]]; then

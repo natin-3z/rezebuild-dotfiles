@@ -23,6 +23,9 @@ crash-*.txt
 cache/
 state/
 shell-generated.lua
+hypr/.config/hypr/config/local.lua
+hypr/.config/hypr/shell-settings.json
+kitty/.config/kitty/themes/noctalia.conf
 fish_variables
 state.toml
 settings.toml
