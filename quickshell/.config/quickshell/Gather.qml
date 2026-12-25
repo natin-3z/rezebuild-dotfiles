@@ -12,6 +12,7 @@ import QtQuick
 
 Scope {
     id: fx
+    property var targetScreen: null
 
     // Константы GATHER (glass-gather.ts)
     readonly property real span: 420
@@ -119,6 +120,7 @@ Scope {
         id: win
         visible: fx.running
         screen: {
+            if (fx.targetScreen) return fx.targetScreen;
             const pref = Quickshell.env("QS_MONITOR");
             return (pref ? Quickshell.screens.find(s => s.name === pref) : null) ?? Quickshell.screens[0];
         }

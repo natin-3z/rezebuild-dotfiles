@@ -18,10 +18,17 @@ ShellRoot {
     Binding { target: GlassStyle; property: "dark"; value: Theme.dark }
     Binding { target: GlassStyle; property: "accent"; value: Theme.accent }
     // Osd {}
-    // Часы-остров: уведомления, календарь
-    // Волна по экрану при уведомлении
-    Gather { id: gather }
-    LiveIsland { gatherFx: gather }
+    // Ilha dinâmica + onda: recriada automaticamente se o monitor desconectar/reconectar (DisplayPort/DPMS)
+    readonly property string preferredMonitor: Quickshell.env("QS_MONITOR") || ""
+    readonly property var targetScreen: (preferredMonitor ? Quickshell.screens.find(s => s.name === preferredMonitor) : null) ?? Quickshell.screens[0] ?? null
+    Variants {
+        model: targetScreen ? [targetScreen] : []
+        Scope {
+            required property var modelData
+            Gather { id: gather; targetScreen: modelData }
+            LiveIsland { gatherFx: gather; screen: modelData }
+        }
+    }
     // Приложение настроек (qs ipc call settings toggle)
     SettingsApp {}
     // Launcher {}
