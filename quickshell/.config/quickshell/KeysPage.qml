@@ -19,9 +19,11 @@ Flickable {
             [Tr.tr("Super + стрелки"), Tr.tr("Фокус")], [Tr.tr("Super + Shift + стрелки"), Tr.tr("Передвинуть окно")],
             [Tr.tr("Super + мышь"), Tr.tr("Тащить (ЛКМ) / размер (ПКМ)")] ] },
         { name: Tr.tr("Рабочие столы"), keys: [
-            ["Super + 1…4", Tr.tr("Перейти на стол")],
-            ["Super + Shift + 1…4", Tr.tr("Перенести окно на стол")],
+            ["Super + 1…9", Tr.tr("Перейти на стол")],
+            ["Super + Shift + 1…9", Tr.tr("Перенести окно на стол")],
             ["Super + Ctrl + ← / →", Tr.tr("Соседний стол")],
+            ["Super + G", Tr.tr("Игровой стол (gaming)")],
+            ["Super + Shift + G", Tr.tr("Перенести окно на gaming")],
             ["Super + S", Tr.tr("Блокнот (скрытый стол)")] ] },
         { name: Tr.tr("Система"), keys: [
             ["Super + Shift + S", Tr.tr("Снимок области в редакторе (swash)")],

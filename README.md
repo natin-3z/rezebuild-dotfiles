@@ -235,9 +235,9 @@ Verified directly against [`hypr/.config/hypr/config/binds.lua`](hypr/.config/hy
 | `Super + Arrows` / `Alt + Tab` | Move focus / cycle next window |
 | `Super + Shift + Arrows` | Move window directionally |
 | `Super + LMB` / `Super + RMB` | Drag / resize window |
-| `Super + 1…4` / `Super + Ctrl + 1…4` | Focus workspace (absolute / monitor-relative) |
+| `Super + 1…9` / `Super + Ctrl + 1…9` | Focus workspace (absolute / monitor-relative) |
 | `Super + Ctrl + Left / Right / Down` | Previous / next / empty workspace on monitor |
-| `Super + Shift + 1…4` / `Super + Ctrl + Shift + 1…4` *(or `Left` / `Right`)* | Move window to workspace (absolute / monitor-relative; `Super + Shift + Alt + 1…4` without following) |
+| `Super + Shift + 1…9` / `Super + Ctrl + Shift + 1…9` *(or `Left` / `Right`)* | Move window to workspace (absolute / monitor-relative; `Super + Shift + Alt + 1…9` without following) |
 | `Super + Scroll` / `Super + Shift + Scroll` | Switch workspace / move window across monitors |
 | `XF86Audio*` / `XF86MonBrightness*` | Volume, mute, mic mute, media playback, and brightness *(works while locked)* |
 

@@ -15,4 +15,4 @@ PRIMARY_MONITOR = MONITOR1
 QS_MONITOR = "" -- saída opcional para fixar a Dynamic Island (ex.: "DP-2")
 
 -- Workspaces
-NUM_WPM = 4 -- Number of workspaces per monitor (Max 10)
+NUM_WPM = 9 -- Number of workspaces bound to Super+1..9 (Max 10)

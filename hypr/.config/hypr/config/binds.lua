@@ -152,6 +152,10 @@ hl.bind(mainMod .. " + CONTROL + mouse_down", hl.dsp.focus({ workspace = "m+1" }
 -- hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special" }))
 hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special())
 
+-- Gaming workspace (name:gaming on primary monitor)
+hl.bind(mainMod .. " + G",         hl.dsp.focus({ workspace = "name:gaming" }))
+hl.bind(mainMod .. " + SHIFT + G", hl.dsp.window.move({ workspace = "name:gaming" }))
+
 -- Quickshell Dynamic Island (testes)
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("qs ipc call island toggle"))
 hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("qs ipc call settings toggle"))
